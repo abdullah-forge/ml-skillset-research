@@ -3,7 +3,8 @@
 Each run gets a copy of tasks/<task>/public/ in runs/<task>-r<k>/ and the task's PROMPT.txt as its only
 message. Claude Code runs in --restricted mode (no user settings, skills, plugins or MCP servers), with
 file tools confined to the run folder, Bash limited to read-only commands and python, edits auto-accepted
-and no permission bypass. The transcript goes to runs/logs/, outside the run folder.
+and no permission bypass. The transcript goes to runs/logs/, outside the run folder, and ends with the pilot's
+own line holding the wall time. results.jsonl adds tokens, cost and turns from the transcript's result event.
 
 Usage: python run.py --claude PATH_TO_CLAUDE --venv PATH_TO_VENV [--runs 3] [--tasks churn,clinic,machines]
 An existing run folder is skipped (delete it to run again), so a stopped pilot resumes where it was.
@@ -12,8 +13,10 @@ import argparse
 import json
 import os
 import shutil
+import statistics
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from grade import grade, summary
@@ -34,18 +37,45 @@ def preflight(claude: str, env: dict) -> None:
         sys.exit("the run's python lacks numpy, scipy, pandas or scikit-learn: the prompt promises them")
 
 
-def init_event(log: Path) -> dict:
-    """Model, tools and skills from the transcript's first system event: proves no novibes was loaded."""
+def transcript(log: Path) -> dict:
+    """Read a run's transcript. The first system event gives model, tools and skills (proves no novibes was
+    loaded). The result event gives tokens and cost summed over every model the run used, subagents included
+    (input counts cache reads and writes). The pilot's end line gives wall seconds. A run that timed out has
+    seconds but no result event, so its tokens and cost stay None."""
+    out = {"model": None, "tools": None, "novibes_loaded": None, "input_tokens": None, "output_tokens": None,
+           "cost_usd": None, "turns": None, "seconds": None}
     for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
         try:
             e = json.loads(line)
         except ValueError:
             continue
-        if e.get("type") == "system" and e.get("subtype") == "init":
+        if e.get("type") == "system" and e.get("subtype") == "init" and out["novibes_loaded"] is None:
             names = [str(x) for k in ("skills", "slash_commands", "plugins", "mcp_servers") for x in e.get(k) or []]
-            return {"model": e.get("model"), "tools": e.get("tools"),
-                    "novibes_loaded": any("novibes" in n.lower() for n in names)}
-    return {"model": None, "tools": None, "novibes_loaded": None}
+            out.update(model=e.get("model"), tools=e.get("tools"),
+                       novibes_loaded=any("novibes" in n.lower() for n in names))
+        elif e.get("type") == "result" and e.get("modelUsage"):
+            models = e["modelUsage"].values()
+            out.update(input_tokens=sum(m.get(k, 0) for m in models for k in
+                                        ("inputTokens", "cacheReadInputTokens", "cacheCreationInputTokens")),
+                       output_tokens=sum(m.get("outputTokens", 0) for m in models),
+                       cost_usd=e.get("total_cost_usd"), turns=e.get("num_turns"))
+        elif e.get("type") == "pilot":
+            out["seconds"] = e.get("seconds")
+    return out
+
+
+def cost_line(results: list[dict]) -> str:
+    """Median tokens, minutes and turns per run, and the total cost, for the runs that report each one."""
+    def median(key):
+        xs = [r[key] for r in results if r.get(key) is not None]
+        return statistics.median(xs) if xs else None
+    i, o, s, t = (median(k) for k in ("input_tokens", "output_tokens", "seconds", "turns"))
+    costs = [r["cost_usd"] for r in results if r.get("cost_usd") is not None]
+    if s is None:
+        return "no run timing"
+    tokens = "no token counts" if i is None else f"{i:,.0f} input + {o:,.0f} output tokens, {t:g} turns"
+    return (f"median per run: {tokens}, {s / 60:.1f} min; total cost ${sum(costs):.2f} "
+            f"({len(costs)} of {len(results)} runs reported tokens and cost)")
 
 
 def run_one(claude: str, env: dict, task: str, k: int, timeout: int) -> None:
@@ -61,10 +91,12 @@ def run_one(claude: str, env: dict, task: str, k: int, timeout: int) -> None:
            "--permission-mode", "acceptEdits", "--no-session-persistence"]
     print(f"{run.name}: running (up to {timeout // 60} min)", flush=True)
     with log.open("w", encoding="utf-8") as out:
+        start, event = time.monotonic(), "end"
         try:
             subprocess.run(cmd, cwd=run, env=env, stdout=out, stderr=subprocess.STDOUT, timeout=timeout)
         except subprocess.TimeoutExpired:
-            out.write(json.dumps({"type": "pilot", "event": "timeout"}) + "\n")
+            event = "timeout"
+        out.write(json.dumps({"type": "pilot", "event": event, "seconds": round(time.monotonic() - start, 1)}) + "\n")
     print(f"{run.name}: {json.dumps(grade(run))}", flush=True)
 
 
@@ -89,9 +121,10 @@ def main() -> int:
             run = RUNS / f"{task}-r{k}"
             if run.exists():
                 log = RUNS / "logs" / f"{run.name}.jsonl"
-                results.append({**grade(run), **(init_event(log) if log.exists() else {})})
+                results.append({**grade(run), **(transcript(log) if log.exists() else {})})
     (RUNS / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in results), encoding="utf-8")
     print(summary(results))
+    print(cost_line(results))
     if any(r.get("novibes_loaded") for r in results):
         print("WARNING: a run loaded a novibes skill; it does not count for the no-pack arm")
     return 0

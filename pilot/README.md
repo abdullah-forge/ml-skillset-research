@@ -100,7 +100,11 @@ python run.py --claude "<path to claude.exe>" --venv .venv
 `python run.py --claude ... --venv .venv --runs 5 --tasks churn,clinic,machines,returns,assay,defects,warranty,shop,donors,loans,cards,fraud,subscriptions,patients,deliveries,stores`.
 `run.py` skips run folders that exist, so a stopped run resumes. Results go to `runs/results.jsonl`,
 transcripts to `runs/logs/`. Each result records the model and whether any novibes skill was loaded
-(it must not be, in the no-pack arm).
+(it must not be, in the no-pack arm), and what the run cost, read from the transcript: `input_tokens`
+(cache reads and writes included) and `output_tokens` summed over every model the run called, subagents
+included, `cost_usd` and `turns` from the CLI's result event, and `seconds` of wall time written by `run.py`
+at the end of each transcript. The last summary line gives the median tokens, turns and minutes per run and
+the total cost.
 
 ## Limits
 
@@ -120,3 +124,7 @@ transcripts to `runs/logs/`. Each result records the model and whether any novib
   anything the user can, so runs belong on synthetic data only.
 - Each run uses the user's Claude Code usage (up to 40 minutes each): P0 is 9 runs; the no-pack arm of the
   Leak Zoo is 80.
+- A run that hits the timeout has its minutes but no tokens or cost (the CLI writes those only at the end),
+  so the token median leaves it out. Count the timeouts per arm next to it. `cost_usd` is the CLI's API-price
+  estimate, also on a subscription login. The token reading was tested on made-up transcripts in the CLI's
+  format, not yet on a real run: check the first real `results.jsonl` before trusting the numbers.
