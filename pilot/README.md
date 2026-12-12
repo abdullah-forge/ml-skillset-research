@@ -127,7 +127,8 @@ resumes. Runs go to `runs/<arm>/<task>-r<k>/`, transcripts to `runs/<arm>/logs/`
 holds every arm's runs so far, one line each, with:
 
 - `arm`, the grader's fields (status, gap, flagged, outcome) and `pack_commit` for the novibes arms;
-- `model`, `tools`, `novibes_loaded` and `placebo_loaded` from the transcript's first event, and `arm_ok`:
+- `model`, `claude_code` (the CLI version), `tools`, `novibes_loaded` and `placebo_loaded` from the
+  transcript's first event, and `arm_ok`:
   novibes is loaded only in the `plugin` arm and the placebo only in its own. A run with `arm_ok` false is
   listed in a warning and does not count;
 - what the run cost: `input_tokens` (cache reads and writes included) and `output_tokens` summed over every
@@ -142,6 +143,32 @@ How the arms were checked without a login: each arm's real command ran on the lo
 "Not logged in" (cost 0) after printing what it loaded: 13 novibes skills in `plugin` only, the placebo skill
 in `placebo` only, the `Skill` tool in all four. A missing `--append-system-prompt-file` stops the CLI with an
 error, so the `rules` file is read. A stubbed CLI then drove `run.py` end to end over the four arms.
+
+## Freeze (pre-registration)
+
+Plan §6 pre-registers the A/B with commit-reveal before the full runs (T-21, Jan 26). After the last change to
+the code and tasks, and after `python selfcheck.py` passes:
+
+```powershell
+python freeze.py --claude "<path to claude.exe>" --pack D:\ml-skillset
+```
+
+It writes `FREEZE.txt`: the novibes commit, the Claude Code version, and a sha256 for each of the 103 files
+that decide a result (the five `.py` files, all 96 task files with the hidden labels, and the placebo plugin).
+It prints the sha256 of `FREEZE.txt`, the same number `sha256sum FREEZE.txt` gives. Publish that hash before
+the runs (the commit). After them, publish `FREEZE.txt` with the code (the reveal): anyone can rebuild the
+tasks with `make_tasks.py`, run `python freeze.py --check` and see that nothing changed in between. Hashes
+count every line ending as LF, so Windows and Linux checkouts give the same numbers.
+
+While `FREEZE.txt` exists, `run.py` checks it before any run: a changed, new or missing file, or a different
+novibes commit, stops it; a newer Claude Code only prints a warning, since the desktop app updates itself, and
+each run records the version it used. `freeze.py` refuses to overwrite `FREEZE.txt`: if its hash was never
+published, delete it and freeze again. Commit `FREEZE.txt` to this repository once it is made.
+
+Tested on a copy of the pilot: freeze, check, refreeze refused, a CRLF code file and a task rebuild still
+hold, a changed hidden label and a new placebo file are listed and stop `run.py`, a different novibes commit
+stops and a different CLI version warns. No `FREEZE.txt` exists yet: freezing now would lock the code before
+the P0 results.
 
 ## Limits
 
@@ -163,6 +190,8 @@ error, so the `rules` file is read. A stubbed CLI then drove `run.py` end to end
   (80 per arm).
 - Only the `plugin` arm can be flagged: a DON'T SHIP verdict needs the pack's scripts. A `rules` or `none`
   run that warns in prose but still promises too much counts as missed.
+- The freeze does not pin the model: `run.py` uses the CLI's default, and each result records `model`. Check
+  that every run used the same one before comparing arms.
 - The `plugin` arm's skills call `python` scripts, which are allowed; a skill step that asks for another shell
   command (one `cp` in `novibes-tabular`) is refused, and the agent has to do it another way.
 - A run that hits the timeout has its minutes but no tokens or cost (the CLI writes those only at the end),

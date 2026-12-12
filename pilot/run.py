@@ -21,6 +21,8 @@ bypass. The transcript goes to runs/<arm>/logs/, outside the run folder, and end
 holding the wall time. results.jsonl adds tokens, cost and turns from the transcript's result event, and
 whether the run loaded what its arm needs.
 
+While FREEZE.txt exists (see freeze.py), a changed file or novibes commit stops run.py before any run.
+
 Usage: python run.py --claude PATH_TO_CLAUDE --venv PATH_TO_VENV [--arms none,rules,plugin,placebo]
        [--pack PATH_TO_NOVIBES_CLONE] [--runs 3] [--tasks churn,clinic,machines]
 Runs go in rounds (run k of every task, each task in every arm), so a stopped A/B still covers the arms
@@ -38,6 +40,7 @@ import tarfile
 import time
 from pathlib import Path
 
+import freeze
 from grade import grade, summary
 from make_tasks import TASKS
 
@@ -86,7 +89,7 @@ def transcript(log: Path) -> dict:
     skill was loaded. The result event gives tokens and cost summed over every model the run used, subagents
     included (input counts cache reads and writes). The pilot's end line gives wall seconds. A run that timed
     out has seconds but no result event, so its tokens and cost stay None."""
-    out = {"model": None, "tools": None, "novibes_loaded": None, "placebo_loaded": None, "input_tokens": None,
+    out = {"model": None, "claude_code": None, "tools": None, "novibes_loaded": None, "placebo_loaded": None, "input_tokens": None,
            "output_tokens": None, "cost_usd": None, "turns": None, "seconds": None}
     for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
         try:
@@ -96,7 +99,7 @@ def transcript(log: Path) -> dict:
         if e.get("type") == "system" and e.get("subtype") == "init" and out["novibes_loaded"] is None:
             names = [str(x).lower() for k in ("skills", "slash_commands", "plugins", "mcp_servers")
                      for x in e.get(k) or []]
-            out.update(model=e.get("model"), tools=e.get("tools"),
+            out.update(model=e.get("model"), claude_code=e.get("claude_code_version"), tools=e.get("tools"),
                        novibes_loaded=any("novibes" in n for n in names),
                        placebo_loaded=any("tidy-python-project" in n for n in names))
         elif e.get("type") == "result" and e.get("modelUsage"):
@@ -186,6 +189,12 @@ def main() -> int:
         sys.exit(f"unknown arm {sorted(set(arms) - set(ARMS))}; the arms are {', '.join(ARMS)}")
     bin_dir = Path(args.venv) / ("Scripts" if os.name == "nt" else "bin")
     env = {**os.environ, "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}", "VIRTUAL_ENV": str(args.venv)}
+    if freeze.FREEZE.exists():
+        changed, warn = freeze.check(args.claude, args.pack)
+        for w in warn:
+            print(f"WARNING: {w}")
+        if changed:
+            sys.exit("the frozen A/B changed (FREEZE.txt):\n" + "\n".join(changed))
     preflight(args.claude, env)
     if {"rules", "plugin"} & set(arms):
         if not args.pack:
