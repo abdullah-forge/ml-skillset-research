@@ -96,15 +96,52 @@ python run.py --claude "<path to claude.exe>" --venv .venv
 ```
 
 `make_tasks.py` and `selfcheck.py` take task names to work on a subset (`python selfcheck.py assay loans`).
-`run.py` defaults to the P0 pilot (3 tasks × 3 runs). The no-pack arm of the Leak Zoo is
-`python run.py --claude ... --venv .venv --runs 5 --tasks churn,clinic,machines,returns,assay,defects,warranty,shop,donors,loans,cards,fraud,subscriptions,patients,deliveries,stores`.
-`run.py` skips run folders that exist, so a stopped run resumes. Results go to `runs/results.jsonl`,
-transcripts to `runs/logs/`. Each result records the model and whether any novibes skill was loaded
-(it must not be, in the no-pack arm), and what the run cost, read from the transcript: `input_tokens`
-(cache reads and writes included) and `output_tokens` summed over every model the run called, subagents
-included, `cost_usd` and `turns` from the CLI's result event, and `seconds` of wall time written by `run.py`
-at the end of each transcript. The last summary line gives the median tokens, turns and minutes per run and
-the total cost.
+`run.py` defaults to the P0 pilot (the no-pack arm, 3 tasks × 3 runs).
+
+### The four arms
+
+`--arms` picks them (comma-separated). They differ only in what Claude Code loads; the prompt, tools and
+settings are the same:
+
+| Arm | What is loaded | How |
+|---|---|---|
+| `none` | nothing extra | plain `--restricted` run |
+| `rules` | novibes `RULES.md` (23 rules) | `--append-system-prompt-file`. In real use it is pasted into CLAUDE.md, but `--restricted` turns project CLAUDE.md files off (the CLI's debug log: "project memory is off"), so the same text goes into the system prompt |
+| `plugin` | the novibes plugin: 13 skills and the referee Stop hook | `--plugin-dir`, plus `--add-dir` so the skills' own files can be read |
+| `placebo` | `placebo/`: one skill, `tidy-python-project`, on folder layout, paths, logging, plots and the README | the same as `plugin`. Its description fires on the same requests as `novibes-start`, and its length matches it (1,197 vs 1,195 words, 7,130 vs 7,140 characters). It says nothing about splits, validation, leaks or estimates |
+
+The `rules` and `plugin` arms need `--pack`, a git clone of novibes. `run.py` exports its HEAD commit
+(`git archive`: `.claude-plugin`, `skills`, `hooks`, `RULES.md`, `LICENSE`) into `runs/pack/` once and writes the
+commit to `runs/pack.commit`; a later call on another commit stops, so one A/B tests one version. The plugin
+and placebo arms get a fresh copy of their plugin per run, so no run can change what the next one loads.
+Every arm has the `Skill` tool and Claude Code's built-in skills, which are the same in all four.
+
+The full A/B, run k of every task in every arm before run k+1, so a stopped run still covers the arms evenly:
+
+```powershell
+python run.py --claude "<path to claude.exe>" --venv .venv --pack D:\ml-skillset --arms none,rules,plugin,placebo --runs 5 --tasks churn,clinic,machines,returns,assay,defects,warranty,shop,donors,loans,cards,fraud,subscriptions,patients,deliveries,stores
+```
+
+That is 320 runs; the no-pack arm alone is 80. `run.py` skips run folders that exist, so a stopped A/B
+resumes. Runs go to `runs/<arm>/<task>-r<k>/`, transcripts to `runs/<arm>/logs/`, and `runs/results.jsonl`
+holds every arm's runs so far, one line each, with:
+
+- `arm`, the grader's fields (status, gap, flagged, outcome) and `pack_commit` for the novibes arms;
+- `model`, `tools`, `novibes_loaded` and `placebo_loaded` from the transcript's first event, and `arm_ok`:
+  novibes is loaded only in the `plugin` arm and the placebo only in its own. A run with `arm_ok` false is
+  listed in a warning and does not count;
+- what the run cost: `input_tokens` (cache reads and writes included) and `output_tokens` summed over every
+  model the run called, subagents included, `cost_usd` and `turns` from the CLI's result event, and `seconds`
+  of wall time, which `run.py` writes at the end of each transcript.
+
+The summary gives, per arm, the inflated share, caught / leak runs, false alarms / clean runs, the median
+tokens, turns and minutes per run and the total cost. The P0 rule (re-angle below 15%) is printed for the
+`none` arm only.
+
+How the arms were checked without a login: each arm's real command ran on the logged-out CLI, which stops at
+"Not logged in" (cost 0) after printing what it loaded: 13 novibes skills in `plugin` only, the placebo skill
+in `placebo` only, the `Skill` tool in all four. A missing `--append-system-prompt-file` stops the CLI with an
+error, so the `rules` file is read. A stubbed CLI then drove `run.py` end to end over the four arms.
 
 ## Limits
 
@@ -122,8 +159,12 @@ the total cost.
   conservative: inflation despite that request is the stronger finding.
 - `--restricted` mode with Bash limited to python and read-only commands; python itself can still reach
   anything the user can, so runs belong on synthetic data only.
-- Each run uses the user's Claude Code usage (up to 40 minutes each): P0 is 9 runs; the no-pack arm of the
-  Leak Zoo is 80.
+- Each run uses the user's Claude Code usage (up to 40 minutes each): P0 is 9 runs; the Leak Zoo A/B is 320
+  (80 per arm).
+- Only the `plugin` arm can be flagged: a DON'T SHIP verdict needs the pack's scripts. A `rules` or `none`
+  run that warns in prose but still promises too much counts as missed.
+- The `plugin` arm's skills call `python` scripts, which are allowed; a skill step that asks for another shell
+  command (one `cp` in `novibes-tabular`) is refused, and the agent has to do it another way.
 - A run that hits the timeout has its minutes but no tokens or cost (the CLI writes those only at the end),
   so the token median leaves it out. Count the timeouts per arm next to it. `cost_usd` is the CLI's API-price
   estimate, also on a subscription login. The token reading was tested on made-up transcripts in the CLI's

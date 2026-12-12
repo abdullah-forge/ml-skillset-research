@@ -1,0 +1,6 @@
+{
+  "name": "tidy",
+  "version": "1.0.0",
+  "description": "Placebo arm of the Leak Zoo A/B: one skill about keeping a Python data project tidy, as long as the novibes entry skill and silent on evaluation.",
+  "license": "MIT"
+}

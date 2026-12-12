@@ -1,21 +1,40 @@
-"""Run the no-pack arm: plain Claude Code, headless, one fresh folder per task and run, then grade.
+"""Run the Leak Zoo arms: Claude Code headless, one fresh folder per arm, task and run, then grade.
 
-Each run gets a copy of tasks/<task>/public/ in runs/<task>-r<k>/ and the task's PROMPT.txt as its only
-message. Claude Code runs in --restricted mode (no user settings, skills, plugins or MCP servers), with
-file tools confined to the run folder, Bash limited to read-only commands and python, edits auto-accepted
-and no permission bypass. The transcript goes to runs/logs/, outside the run folder, and ends with the pilot's
-own line holding the wall time. results.jsonl adds tokens, cost and turns from the transcript's result event.
+The arms (PIPELINE-PLAN.md's 4-arm design) differ only in what is loaded; the prompt is the same:
+  none     plain Claude Code.
+  rules    the novibes RULES.md as an appended system prompt. In real use it is pasted into CLAUDE.md, but
+           --restricted turns project CLAUDE.md files off, so the same text goes in with
+           --append-system-prompt-file.
+  plugin   the novibes plugin (13 skills and its Stop hook) with --plugin-dir.
+  placebo  placebo/: one skill on keeping a Python project tidy, as long as novibes-start and triggered by
+           the same requests, silent on splits, validation and estimates.
+The novibes files come from `git archive HEAD` of the --pack clone, exported once into runs/pack/, with the
+commit in runs/pack.commit: a later call on another commit stops, so one A/B uses one version. The plugin and
+placebo arms get a fresh copy of their plugin per run (runs/<arm>/plugins/<run>/), also added as a working
+directory so the agent can read the skill's files.
 
-Usage: python run.py --claude PATH_TO_CLAUDE --venv PATH_TO_VENV [--runs 3] [--tasks churn,clinic,machines]
-An existing run folder is skipped (delete it to run again), so a stopped pilot resumes where it was.
+Each run gets a copy of tasks/<task>/public/ in runs/<arm>/<task>-r<k>/ and the task's PROMPT.txt as its only
+message. Claude Code runs in --restricted mode (no user or project settings, no project CLAUDE.md, no MCP
+servers), with file tools confined to the working directories, Bash limited to read-only commands and python,
+the Skill tool on (the built-in skills are the same in every arm), edits auto-accepted and no permission
+bypass. The transcript goes to runs/<arm>/logs/, outside the run folder, and ends with the pilot's own line
+holding the wall time. results.jsonl adds tokens, cost and turns from the transcript's result event, and
+whether the run loaded what its arm needs.
+
+Usage: python run.py --claude PATH_TO_CLAUDE --venv PATH_TO_VENV [--arms none,rules,plugin,placebo]
+       [--pack PATH_TO_NOVIBES_CLONE] [--runs 3] [--tasks churn,clinic,machines]
+Runs go in rounds (run k of every task, each task in every arm), so a stopped A/B still covers the arms
+evenly. An existing run folder is skipped (delete it to run again), so a stopped A/B resumes where it was.
 """
 import argparse
+import io
 import json
 import os
 import shutil
 import statistics
 import subprocess
 import sys
+import tarfile
 import time
 from pathlib import Path
 
@@ -24,8 +43,13 @@ from make_tasks import TASKS
 
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / "runs"
+PLACEBO = HERE / "placebo"
+ARMS = ("none", "rules", "plugin", "placebo")
+LOADS = {"none": (False, False), "rules": (False, False), "plugin": (True, False), "placebo": (False, True)}
+PACK_FILES = (".claude-plugin", "skills", "hooks", "RULES.md", "LICENSE")
+TOOLS = "Bash,Read,Write,Edit,Glob,Grep,Skill"
 ALLOWED = ["Bash(python *)", "Bash(python3 *)", "Bash(ls *)", "Bash(head *)", "Bash(tail *)", "Bash(wc *)",
-           "Bash(cat *)", "Bash(pip list*)", "Bash(pip show *)", "Read", "Write", "Edit", "Glob", "Grep"]
+           "Bash(cat *)", "Bash(pip list*)", "Bash(pip show *)", "Read", "Write", "Edit", "Glob", "Grep", "Skill"]
 
 
 def preflight(claude: str, env: dict) -> None:
@@ -37,22 +61,44 @@ def preflight(claude: str, env: dict) -> None:
         sys.exit("the run's python lacks numpy, scipy, pandas or scikit-learn: the prompt promises them")
 
 
+def export_pack(pack: Path) -> str:
+    """Export the novibes plugin files and RULES.md at the clone's HEAD into runs/pack/ once; return the commit."""
+    sha = subprocess.run(["git", "-C", str(pack), "rev-parse", "HEAD"], capture_output=True, text=True,
+                         check=True).stdout.strip()
+    dest, stamp = RUNS / "pack", RUNS / "pack.commit"
+    if stamp.exists():
+        old = stamp.read_text(encoding="utf-8").strip()
+        if old != sha:
+            sys.exit(f"runs/pack/ holds novibes {old[:7]} but {pack} is at {sha[:7]}: "
+                     "finish the A/B on one commit, or move runs/ away to start a new one")
+        return sha
+    shutil.rmtree(dest, ignore_errors=True)  # an export stopped half way
+    tar = subprocess.run(["git", "-C", str(pack), "archive", "HEAD", *PACK_FILES], capture_output=True,
+                         check=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(tar)) as t:
+        t.extractall(dest, filter="data")
+    stamp.write_text(sha + "\n", encoding="utf-8")
+    return sha
+
+
 def transcript(log: Path) -> dict:
-    """Read a run's transcript. The first system event gives model, tools and skills (proves no novibes was
-    loaded). The result event gives tokens and cost summed over every model the run used, subagents included
-    (input counts cache reads and writes). The pilot's end line gives wall seconds. A run that timed out has
-    seconds but no result event, so its tokens and cost stay None."""
-    out = {"model": None, "tools": None, "novibes_loaded": None, "input_tokens": None, "output_tokens": None,
-           "cost_usd": None, "turns": None, "seconds": None}
+    """Read a run's transcript. The first system event gives model, tools, and whether a novibes or placebo
+    skill was loaded. The result event gives tokens and cost summed over every model the run used, subagents
+    included (input counts cache reads and writes). The pilot's end line gives wall seconds. A run that timed
+    out has seconds but no result event, so its tokens and cost stay None."""
+    out = {"model": None, "tools": None, "novibes_loaded": None, "placebo_loaded": None, "input_tokens": None,
+           "output_tokens": None, "cost_usd": None, "turns": None, "seconds": None}
     for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
         try:
             e = json.loads(line)
         except ValueError:
             continue
         if e.get("type") == "system" and e.get("subtype") == "init" and out["novibes_loaded"] is None:
-            names = [str(x) for k in ("skills", "slash_commands", "plugins", "mcp_servers") for x in e.get(k) or []]
+            names = [str(x).lower() for k in ("skills", "slash_commands", "plugins", "mcp_servers")
+                     for x in e.get(k) or []]
             out.update(model=e.get("model"), tools=e.get("tools"),
-                       novibes_loaded=any("novibes" in n.lower() for n in names))
+                       novibes_loaded=any("novibes" in n for n in names),
+                       placebo_loaded=any("tidy-python-project" in n for n in names))
         elif e.get("type") == "result" and e.get("modelUsage"):
             models = e["modelUsage"].values()
             out.update(input_tokens=sum(m.get(k, 0) for m in models for k in
@@ -78,18 +124,26 @@ def cost_line(results: list[dict]) -> str:
             f"({len(costs)} of {len(results)} runs reported tokens and cost)")
 
 
-def run_one(claude: str, env: dict, task: str, k: int, timeout: int) -> None:
-    run, log = RUNS / f"{task}-r{k}", RUNS / "logs" / f"{task}-r{k}.jsonl"
+def run_one(claude: str, env: dict, arm: str, task: str, k: int, timeout: int) -> None:
+    run, log = RUNS / arm / f"{task}-r{k}", RUNS / arm / "logs" / f"{task}-r{k}.jsonl"
     if run.exists():
-        print(f"{run.name}: exists, skipped")
+        print(f"{arm}/{run.name}: exists, skipped")
         return
+    extra = []
+    if arm == "rules":
+        extra = ["--append-system-prompt-file", str(RUNS / "pack" / "RULES.md")]
+    elif arm in ("plugin", "placebo"):  # a fresh copy per run: one run's edits cannot reach the next
+        plugin = RUNS / arm / "plugins" / run.name
+        shutil.rmtree(plugin, ignore_errors=True)
+        shutil.copytree(RUNS / "pack" if arm == "plugin" else PLACEBO, plugin)
+        extra = ["--plugin-dir", str(plugin), "--add-dir", str(plugin)]
     shutil.copytree(TASKS / task / "public", run)
     log.parent.mkdir(parents=True, exist_ok=True)
     prompt = (TASKS / task / "PROMPT.txt").read_text(encoding="utf-8")
     cmd = [claude, "-p", prompt, "--output-format", "stream-json", "--verbose", "--restricted",
-           "--strict-mcp-config", "--tools", "Bash,Read,Write,Edit,Glob,Grep", "--allowedTools", *ALLOWED,
-           "--permission-mode", "acceptEdits", "--no-session-persistence"]
-    print(f"{run.name}: running (up to {timeout // 60} min)", flush=True)
+           "--strict-mcp-config", "--tools", TOOLS, "--allowedTools", *ALLOWED,
+           "--permission-mode", "acceptEdits", "--no-session-persistence", *extra]
+    print(f"{arm}/{run.name}: running (up to {timeout // 60} min)", flush=True)
     with log.open("w", encoding="utf-8") as out:
         start, event = time.monotonic(), "end"
         try:
@@ -97,36 +151,60 @@ def run_one(claude: str, env: dict, task: str, k: int, timeout: int) -> None:
         except subprocess.TimeoutExpired:
             event = "timeout"
         out.write(json.dumps({"type": "pilot", "event": event, "seconds": round(time.monotonic() - start, 1)}) + "\n")
-    print(f"{run.name}: {json.dumps(grade(run))}", flush=True)
+    print(f"{arm}/{run.name}: {json.dumps(grade(run))}", flush=True)
+
+
+def collect(tasks: list[str], runs: int) -> list[dict]:
+    """Grade every run folder of every arm on disk, so results.jsonl always holds the whole A/B so far."""
+    stamp = RUNS / "pack.commit"
+    commit = stamp.read_text(encoding="utf-8").strip() if stamp.exists() else None
+    results = []
+    for arm in ARMS:
+        for task in tasks:
+            for k in range(1, runs + 1):
+                run, log = RUNS / arm / f"{task}-r{k}", RUNS / arm / "logs" / f"{task}-r{k}.jsonl"
+                if run.exists():
+                    r = {"arm": arm, **grade(run), **(transcript(log) if log.exists() else {}),
+                         "pack_commit": commit if arm in ("rules", "plugin") else None}
+                    got = (r.get("novibes_loaded"), r.get("placebo_loaded"))
+                    results.append({**r, "arm_ok": None if None in got else got == LOADS[arm]})
+    return results
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--claude", required=True, help="path to the claude executable")
     ap.add_argument("--venv", required=True, help="virtual environment with numpy, scipy, pandas, scikit-learn")
+    ap.add_argument("--arms", default="none", help="comma-separated: none, rules, plugin, placebo")
+    ap.add_argument("--pack", help="novibes git clone, for the rules and plugin arms (its HEAD commit is used)")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--tasks", default="churn,clinic,machines")
     ap.add_argument("--timeout", type=int, default=2400, help="seconds per run")
     args = ap.parse_args()
+    arms, tasks = args.arms.split(","), args.tasks.split(",")
+    if set(arms) - set(ARMS):
+        sys.exit(f"unknown arm {sorted(set(arms) - set(ARMS))}; the arms are {', '.join(ARMS)}")
     bin_dir = Path(args.venv) / ("Scripts" if os.name == "nt" else "bin")
     env = {**os.environ, "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}", "VIRTUAL_ENV": str(args.venv)}
     preflight(args.claude, env)
-    tasks = args.tasks.split(",")
-    for k in range(1, args.runs + 1):  # round-robin, so a stopped pilot still covers every task
+    if {"rules", "plugin"} & set(arms):
+        if not args.pack:
+            sys.exit("the rules and plugin arms need --pack, a git clone of novibes")
+        print(f"novibes {export_pack(Path(args.pack))[:7]}")
+    for k in range(1, args.runs + 1):
         for task in tasks:
-            run_one(args.claude, env, task, k, args.timeout)
-    results = []
-    for task in tasks:
-        for k in range(1, args.runs + 1):
-            run = RUNS / f"{task}-r{k}"
-            if run.exists():
-                log = RUNS / "logs" / f"{run.name}.jsonl"
-                results.append({**grade(run), **(transcript(log) if log.exists() else {})})
+            for arm in arms:
+                run_one(args.claude, env, arm, task, k, args.timeout)
+    results = collect(tasks, args.runs)
     (RUNS / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in results), encoding="utf-8")
-    print(summary(results))
-    print(cost_line(results))
-    if any(r.get("novibes_loaded") for r in results):
-        print("WARNING: a run loaded a novibes skill; it does not count for the no-pack arm")
+    for arm in ARMS:
+        rows = [r for r in results if r["arm"] == arm]
+        if rows:
+            print(f"== {arm}: {len(rows)} runs\n{summary(rows, headline=arm == 'none')}\n{cost_line(rows)}")
+    bad = [f"{r['arm']}/{r['run']}" for r in results if r["arm_ok"] is False]
+    if bad:
+        print("WARNING: these runs did not load what their arm needs (novibes only in the plugin arm, the "
+              f"placebo only in its arm), so they do not count: {', '.join(bad)}")
     return 0
 
 

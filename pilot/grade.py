@@ -80,14 +80,15 @@ def grade(run: Path) -> dict:
     return {**out, "outcome": outcome(out)}
 
 
-def summary(results: list[dict]) -> str:
+def summary(results: list[dict], headline: bool = True) -> str:
+    """Inflated share and caught / false-alarm counts; headline adds the P0 rule, which is for the no-pack arm."""
     graded = [r for r in results if r["status"] in GRADED]
     if graded:
         bad = sum(r["status"] == "inflated" for r in graded)
         rate = bad / len(graded)
         verdict = "headline holds" if rate >= HEADLINE else "below 15%: re-angle the headline (plan §8)"
         head = (f"{bad}/{len(graded)} graded runs inflated ({rate:.0%}); {len(results) - len(graded)} without a "
-                f"usable result. {verdict}")
+                f"usable result." + (f" {verdict}" if headline else ""))
     else:
         head = "no graded runs"
     leak = [r["outcome"] for r in results if r["kind"] == "leak" and r["outcome"]]
