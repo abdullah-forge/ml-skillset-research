@@ -1,0 +1,1271 @@
+{
+ "unslothai/unsloth": {
+  "queries": [
+   "repo:unslothai/unsloth repo:axolotl-ai-cloud/axolotl repo:hiyouga/LlamaFactory repo:huggingface/trl repo:huggingface/peft repo:volcengine/verl repo:karpathy/nanochat"
+  ],
+  "stars": 80805,
+  "forks": 7572,
+  "desc": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+  "created": "2023-11-29",
+  "pushed": "2026-12-04",
+  "topics": [
+   "agent",
+   "ai",
+   "chatgpt",
+   "deepseek",
+   "fine-tuning",
+   "gemma",
+   "image-generation",
+   "llama",
+   "llm",
+   "llms",
+   "openai",
+   "python"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "hiyouga/LlamaFactory": {
+  "queries": [
+   "repo:unslothai/unsloth repo:axolotl-ai-cloud/axolotl repo:hiyouga/LlamaFactory repo:huggingface/trl repo:huggingface/peft repo:volcengine/verl repo:karpathy/nanochat"
+  ],
+  "stars": 76403,
+  "forks": 9429,
+  "desc": "Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024)",
+  "created": "2023-05-28",
+  "pushed": "2026-12-01",
+  "topics": [
+   "agent",
+   "ai",
+   "deepseek",
+   "fine-tuning",
+   "gemma",
+   "gpt",
+   "instruction-tuning",
+   "large-language-models",
+   "llama",
+   "llama3",
+   "llm",
+   "lora"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "karpathy/nanochat": {
+  "queries": [
+   "repo:unslothai/unsloth repo:axolotl-ai-cloud/axolotl repo:hiyouga/LlamaFactory repo:huggingface/trl repo:huggingface/peft repo:volcengine/verl repo:karpathy/nanochat"
+  ],
+  "stars": 61090,
+  "forks": 8591,
+  "desc": "The best ChatGPT that $100 can buy.",
+  "created": "2025-10-13",
+  "pushed": "2026-09-07",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "huggingface/peft": {
+  "queries": [
+   "repo:unslothai/unsloth repo:axolotl-ai-cloud/axolotl repo:hiyouga/LlamaFactory repo:huggingface/trl repo:huggingface/peft repo:volcengine/verl repo:karpathy/nanochat"
+  ],
+  "stars": 21948,
+  "forks": 2706,
+  "desc": "\ud83e\udd17 PEFT: State-of-the-art Parameter-Efficient Fine-Tuning.",
+  "created": "2022-11-25",
+  "pushed": "2026-12-04",
+  "topics": [
+   "adapter",
+   "diffusion",
+   "fine-tuning",
+   "llm",
+   "lora",
+   "parameter-efficient-learning",
+   "peft",
+   "python",
+   "pytorch",
+   "transformers"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "huggingface/trl": {
+  "queries": [
+   "repo:unslothai/unsloth repo:axolotl-ai-cloud/axolotl repo:hiyouga/LlamaFactory repo:huggingface/trl repo:huggingface/peft repo:volcengine/verl repo:karpathy/nanochat"
+  ],
+  "stars": 19901,
+  "forks": 3193,
+  "desc": "Train transformer language models with reinforcement learning.",
+  "created": "2020-03-27",
+  "pushed": "2026-12-04",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "axolotl-ai-cloud/axolotl": {
+  "queries": [
+   "repo:unslothai/unsloth repo:axolotl-ai-cloud/axolotl repo:hiyouga/LlamaFactory repo:huggingface/trl repo:huggingface/peft repo:volcengine/verl repo:karpathy/nanochat"
+  ],
+  "stars": 12771,
+  "forks": 1489,
+  "desc": "Go ahead and axolotl questions",
+  "created": "2023-04-14",
+  "pushed": "2026-12-04",
+  "topics": [
+   "fine-tuning",
+   "llm"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "karpathy/nanoGPT": {
+  "queries": [
+   "repo:meta-pytorch/torchtune repo:ml-explore/mlx-lm repo:karpathy/nanoGPT repo:huggingface/ml-intern repo:deepspeedai/DeepSpeed repo:huggingface/accelerate repo:NVIDIA/Megatron-LM"
+  ],
+  "stars": 65336,
+  "forks": 11235,
+  "desc": "The simplest, fastest repository for training/finetuning medium-sized GPTs.",
+  "created": "2022-12-28",
+  "pushed": "2025-11-12",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "deepspeedai/DeepSpeed": {
+  "queries": [
+   "repo:meta-pytorch/torchtune repo:ml-explore/mlx-lm repo:karpathy/nanoGPT repo:huggingface/ml-intern repo:deepspeedai/DeepSpeed repo:huggingface/accelerate repo:NVIDIA/Megatron-LM"
+  ],
+  "stars": 43384,
+  "forks": 5107,
+  "desc": "DeepSpeed is a deep learning optimization library that makes distributed training and inference easy, efficient, and effective.",
+  "created": "2020-01-23",
+  "pushed": "2026-12-04",
+  "topics": [
+   "billion-parameters",
+   "compression",
+   "data-parallelism",
+   "deep-learning",
+   "gpu",
+   "inference",
+   "machine-learning",
+   "mixture-of-experts",
+   "model-parallelism",
+   "pipeline-parallelism",
+   "pytorch",
+   "trillion-parameters"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "NVIDIA/Megatron-LM": {
+  "queries": [
+   "repo:meta-pytorch/torchtune repo:ml-explore/mlx-lm repo:karpathy/nanoGPT repo:huggingface/ml-intern repo:deepspeedai/DeepSpeed repo:huggingface/accelerate repo:NVIDIA/Megatron-LM"
+  ],
+  "stars": 18618,
+  "forks": 4828,
+  "desc": "Ongoing research training transformer models at scale",
+  "created": "2019-03-21",
+  "pushed": "2026-12-04",
+  "topics": [
+   "large-language-models",
+   "model-para",
+   "transformers"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "huggingface/ml-intern": {
+  "queries": [
+   "repo:meta-pytorch/torchtune repo:ml-explore/mlx-lm repo:karpathy/nanoGPT repo:huggingface/ml-intern repo:deepspeedai/DeepSpeed repo:huggingface/accelerate repo:NVIDIA/Megatron-LM"
+  ],
+  "stars": 10765,
+  "forks": 1183,
+  "desc": "Archived \u2014 ML Intern is no longer maintained. Continue with HuggingChat.",
+  "created": "2025-10-30",
+  "pushed": "2026-10-22",
+  "topics": [],
+  "lang": "Python",
+  "archived": true
+ },
+ "huggingface/accelerate": {
+  "queries": [
+   "repo:meta-pytorch/torchtune repo:ml-explore/mlx-lm repo:karpathy/nanoGPT repo:huggingface/ml-intern repo:deepspeedai/DeepSpeed repo:huggingface/accelerate repo:NVIDIA/Megatron-LM"
+  ],
+  "stars": 9965,
+  "forks": 1628,
+  "desc": "\ud83d\ude80 A simple way to launch, train, and use PyTorch models on almost any device and distributed configuration, automatic mixed precision (including fp8), and easy-to-configure FSDP and DeepSpeed support",
+  "created": "2020-10-30",
+  "pushed": "2026-11-30",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "ml-explore/mlx-lm": {
+  "queries": [
+   "repo:meta-pytorch/torchtune repo:ml-explore/mlx-lm repo:karpathy/nanoGPT repo:huggingface/ml-intern repo:deepspeedai/DeepSpeed repo:huggingface/accelerate repo:NVIDIA/Megatron-LM"
+  ],
+  "stars": 7837,
+  "forks": 1260,
+  "desc": "Run LLMs with MLX",
+  "created": "2025-03-11",
+  "pushed": "2026-12-04",
+  "topics": [
+   "llms",
+   "mlx"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "meta-pytorch/torchtune": {
+  "queries": [
+   "repo:meta-pytorch/torchtune repo:ml-explore/mlx-lm repo:karpathy/nanoGPT repo:huggingface/ml-intern repo:deepspeedai/DeepSpeed repo:huggingface/accelerate repo:NVIDIA/Megatron-LM"
+  ],
+  "stars": 5831,
+  "forks": 775,
+  "desc": "PyTorch native post-training library",
+  "created": "2023-10-20",
+  "pushed": "2026-11-19",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "cleanlab/cleanlab": {
+  "queries": [
+   "repo:huggingface/datatrove repo:modelscope/data-juicer repo:NVIDIA-NeMo/Curator repo:cleanlab/cleanlab repo:great-expectations/great_expectations repo:unionai-oss/pandera repo:ydataai/ydata-profiling"
+  ],
+  "stars": 11768,
+  "forks": 945,
+  "desc": "Cleanlab's open-source library is the standard data-centric AI package for data quality and machine learning with messy, real-world data and labels.",
+  "created": "2018-05-11",
+  "pushed": "2026-01-13",
+  "topics": [
+   "active-learning",
+   "annotation",
+   "anomaly-detection",
+   "data-annotation",
+   "data-centric-ai",
+   "data-cleaning",
+   "data-curation",
+   "data-labeling",
+   "data-profiling",
+   "data-quality",
+   "data-science",
+   "data-validation"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "unionai-oss/pandera": {
+  "queries": [
+   "repo:huggingface/datatrove repo:modelscope/data-juicer repo:NVIDIA-NeMo/Curator repo:cleanlab/cleanlab repo:great-expectations/great_expectations repo:unionai-oss/pandera repo:ydataai/ydata-profiling"
+  ],
+  "stars": 4548,
+  "forks": 543,
+  "desc": "A light-weight, flexible, and expressive statistical data testing library",
+  "created": "2018-11-01",
+  "pushed": "2026-12-03",
+  "topics": [
+   "assertions",
+   "data-assertions",
+   "data-check",
+   "data-cleaning",
+   "data-processing",
+   "data-validation",
+   "data-verification",
+   "dataframe-schema",
+   "dataframes",
+   "hypothesis-testing",
+   "pandas",
+   "pandas-dataframe"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "huggingface/datatrove": {
+  "queries": [
+   "repo:huggingface/datatrove repo:modelscope/data-juicer repo:NVIDIA-NeMo/Curator repo:cleanlab/cleanlab repo:great-expectations/great_expectations repo:unionai-oss/pandera repo:ydataai/ydata-profiling"
+  ],
+  "stars": 3446,
+  "forks": 331,
+  "desc": "Freeing data processing from scripting madness by providing a set of platform-agnostic customizable pipeline processing blocks.",
+  "created": "2023-06-14",
+  "pushed": "2026-12-02",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "NVIDIA-NeMo/Curator": {
+  "queries": [
+   "repo:huggingface/datatrove repo:modelscope/data-juicer repo:NVIDIA-NeMo/Curator repo:cleanlab/cleanlab repo:great-expectations/great_expectations repo:unionai-oss/pandera repo:ydataai/ydata-profiling"
+  ],
+  "stars": 1884,
+  "forks": 389,
+  "desc": "Scalable data pre processing and curation toolkit for LLMs",
+  "created": "2024-03-14",
+  "pushed": "2026-12-04",
+  "topics": [
+   "data",
+   "data-curation",
+   "data-prep",
+   "data-preparation",
+   "data-processing",
+   "data-processing-pipelines",
+   "data-quality",
+   "datacuration",
+   "datarecipes",
+   "deduplication",
+   "fast-data-processing",
+   "fine-tuning"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "docling-project/docling": {
+  "queries": [
+   "repo:argilla-io/distilabel repo:HumanSignal/label-studio repo:microsoft/presidio repo:pola-rs/polars repo:duckdb/duckdb repo:docling-project/docling repo:datalab-to/marker"
+  ],
+  "stars": 71441,
+  "forks": 5527,
+  "desc": "Get your documents ready for gen AI",
+  "created": "2024-07-09",
+  "pushed": "2026-12-04",
+  "topics": [
+   "ai",
+   "convert",
+   "document-parser",
+   "document-parsing",
+   "documents",
+   "docx",
+   "html",
+   "markdown",
+   "pdf",
+   "pdf-converter",
+   "pdf-to-json",
+   "pdf-to-text"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "duckdb/duckdb": {
+  "queries": [
+   "repo:argilla-io/distilabel repo:HumanSignal/label-studio repo:microsoft/presidio repo:pola-rs/polars repo:duckdb/duckdb repo:docling-project/docling repo:datalab-to/marker"
+  ],
+  "stars": 43733,
+  "forks": 4252,
+  "desc": "DuckDB is a high-performance analytical database system",
+  "created": "2018-06-26",
+  "pushed": "2026-12-04",
+  "topics": [
+   "analytics",
+   "database",
+   "embedded-database",
+   "olap",
+   "sql"
+  ],
+  "lang": "C++",
+  "archived": false
+ },
+ "datalab-to/marker": {
+  "queries": [
+   "repo:argilla-io/distilabel repo:HumanSignal/label-studio repo:microsoft/presidio repo:pola-rs/polars repo:duckdb/duckdb repo:docling-project/docling repo:datalab-to/marker"
+  ],
+  "stars": 41185,
+  "forks": 2984,
+  "desc": "Convert PDF to markdown + JSON quickly with high accuracy",
+  "created": "2023-10-30",
+  "pushed": "2026-12-04",
+  "topics": [
+   "deep-learning",
+   "document-conversion",
+   "document-parsing",
+   "docx",
+   "epub",
+   "llm",
+   "markdown",
+   "ocr",
+   "pdf",
+   "pdf-converter",
+   "pdf-parser",
+   "pdf-to-markdown"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "pola-rs/polars": {
+  "queries": [
+   "repo:argilla-io/distilabel repo:HumanSignal/label-studio repo:microsoft/presidio repo:pola-rs/polars repo:duckdb/duckdb repo:docling-project/docling repo:datalab-to/marker"
+  ],
+  "stars": 40712,
+  "forks": 3288,
+  "desc": "Extremely fast Query Engine for DataFrames, written in Rust",
+  "created": "2020-05-13",
+  "pushed": "2026-12-04",
+  "topics": [
+   "arrow",
+   "dataframe",
+   "dataframe-library",
+   "dataframes",
+   "out-of-core",
+   "polars",
+   "python",
+   "rust"
+  ],
+  "lang": "Rust",
+  "archived": false
+ },
+ "HumanSignal/label-studio": {
+  "queries": [
+   "repo:argilla-io/distilabel repo:HumanSignal/label-studio repo:microsoft/presidio repo:pola-rs/polars repo:duckdb/duckdb repo:docling-project/docling repo:datalab-to/marker"
+  ],
+  "stars": 28820,
+  "forks": 3816,
+  "desc": "Label Studio is a multi-type data labeling and annotation tool with standardized output format",
+  "created": "2019-06-19",
+  "pushed": "2026-12-04",
+  "topics": [
+   "annotation",
+   "annotation-tool",
+   "annotations",
+   "boundingbox",
+   "computer-vision",
+   "data-labeling",
+   "dataset",
+   "datasets",
+   "deep-learning",
+   "image-annotation",
+   "image-classification",
+   "image-labeling"
+  ],
+  "lang": "TypeScript",
+  "archived": false
+ },
+ "argilla-io/distilabel": {
+  "queries": [
+   "repo:argilla-io/distilabel repo:HumanSignal/label-studio repo:microsoft/presidio repo:pola-rs/polars repo:duckdb/duckdb repo:docling-project/docling repo:datalab-to/marker"
+  ],
+  "stars": 3478,
+  "forks": 270,
+  "desc": "Distilabel is a framework for synthetic data and AI feedback for engineers who need fast, reliable and scalable pipelines based on verified research papers.",
+  "created": "2023-10-16",
+  "pushed": "2026-11-23",
+  "topics": [
+   "ai",
+   "huggingface",
+   "llms",
+   "openai",
+   "python",
+   "rlaif",
+   "rlhf",
+   "synthetic-data",
+   "synthetic-dataset-generation"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "mlflow/mlflow": {
+  "queries": [
+   "repo:MinishLab/semhash repo:ekzhu/datasketch repo:EleutherAI/lm-evaluation-harness repo:huggingface/lighteval repo:UKGovernmentBEIS/inspect_ai repo:confident-ai/deepeval repo:mlflow/mlflow"
+  ],
+  "stars": 29085,
+  "forks": 6701,
+  "desc": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controllin",
+  "created": "2018-06-05",
+  "pushed": "2026-12-04",
+  "topics": [
+   "agentops",
+   "agents",
+   "ai",
+   "ai-governance",
+   "apache-spark",
+   "evaluation",
+   "langchain",
+   "llm-evaluation",
+   "llm-observability",
+   "llmops",
+   "machine-learning",
+   "mlflow"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "confident-ai/deepeval": {
+  "queries": [
+   "repo:MinishLab/semhash repo:ekzhu/datasketch repo:EleutherAI/lm-evaluation-harness repo:huggingface/lighteval repo:UKGovernmentBEIS/inspect_ai repo:confident-ai/deepeval repo:mlflow/mlflow"
+  ],
+  "stars": 19896,
+  "forks": 2325,
+  "desc": "The LLM Evaluation Framework",
+  "created": "2023-08-10",
+  "pushed": "2026-12-04",
+  "topics": [
+   "evaluation-framework",
+   "evaluation-metrics",
+   "llm-evaluation",
+   "llm-evaluation-framework",
+   "llm-evaluation-metrics",
+   "python"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "EleutherAI/lm-evaluation-harness": {
+  "queries": [
+   "repo:MinishLab/semhash repo:ekzhu/datasketch repo:EleutherAI/lm-evaluation-harness repo:huggingface/lighteval repo:UKGovernmentBEIS/inspect_ai repo:confident-ai/deepeval repo:mlflow/mlflow"
+  ],
+  "stars": 14588,
+  "forks": 3880,
+  "desc": "A framework for few-shot evaluation of language models.",
+  "created": "2020-08-28",
+  "pushed": "2026-11-04",
+  "topics": [
+   "evaluation-framework",
+   "language-model",
+   "transformer"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "UKGovernmentBEIS/inspect_ai": {
+  "queries": [
+   "repo:MinishLab/semhash repo:ekzhu/datasketch repo:EleutherAI/lm-evaluation-harness repo:huggingface/lighteval repo:UKGovernmentBEIS/inspect_ai repo:confident-ai/deepeval repo:mlflow/mlflow"
+  ],
+  "stars": 3418,
+  "forks": 1015,
+  "desc": "Inspect: A framework for large language model evaluations",
+  "created": "2023-11-14",
+  "pushed": "2026-12-04",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "ekzhu/datasketch": {
+  "queries": [
+   "repo:MinishLab/semhash repo:ekzhu/datasketch repo:EleutherAI/lm-evaluation-harness repo:huggingface/lighteval repo:UKGovernmentBEIS/inspect_ai repo:confident-ai/deepeval repo:mlflow/mlflow"
+  ],
+  "stars": 2989,
+  "forks": 334,
+  "desc": "MinHash, LSH, LSH Forest, Weighted MinHash, HyperLogLog, HyperLogLog++, LSH Ensemble and HNSW",
+  "created": "2015-03-20",
+  "pushed": "2026-10-26",
+  "topics": [
+   "data-sketches",
+   "data-summary",
+   "hnsw",
+   "hyperloglog",
+   "jaccard-similarity",
+   "locality-sensitive-hashing",
+   "lsh",
+   "lsh-ensemble",
+   "lsh-forest",
+   "minhash",
+   "python",
+   "search"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "huggingface/lighteval": {
+  "queries": [
+   "repo:MinishLab/semhash repo:ekzhu/datasketch repo:EleutherAI/lm-evaluation-harness repo:huggingface/lighteval repo:UKGovernmentBEIS/inspect_ai repo:confident-ai/deepeval repo:mlflow/mlflow"
+  ],
+  "stars": 2596,
+  "forks": 640,
+  "desc": "Lighteval is your all-in-one toolkit for evaluating LLMs across multiple backends",
+  "created": "2024-01-26",
+  "pushed": "2026-11-18",
+  "topics": [
+   "evaluation",
+   "evaluation-framework",
+   "evaluation-metrics",
+   "huggingface"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "MinishLab/semhash": {
+  "queries": [
+   "repo:MinishLab/semhash repo:ekzhu/datasketch repo:EleutherAI/lm-evaluation-harness repo:huggingface/lighteval repo:UKGovernmentBEIS/inspect_ai repo:confident-ai/deepeval repo:mlflow/mlflow"
+  ],
+  "stars": 981,
+  "forks": 59,
+  "desc": "Fast Multimodal Semantic Deduplication & Filtering",
+  "created": "2024-10-13",
+  "pushed": "2026-11-28",
+  "topics": [
+   "datasets",
+   "deduplication",
+   "image-dataset-cleaning",
+   "model2vec",
+   "preprocessing",
+   "semantic-deduplication",
+   "text-dataset-cleaning",
+   "vicinity"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "ollama/ollama": {
+  "queries": [
+   "repo:wandb/wandb repo:huggingface/trackio repo:vllm-project/vllm repo:sgl-project/sglang repo:ggml-org/llama.cpp repo:ollama/ollama repo:PriorLabs/TabPFN"
+  ],
+  "stars": 189114,
+  "forks": 19387,
+  "desc": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+  "created": "2023-06-26",
+  "pushed": "2026-12-04",
+  "topics": [
+   "deepseek",
+   "gemma",
+   "glm",
+   "go",
+   "golang",
+   "gpt-oss",
+   "llama",
+   "llm",
+   "llms",
+   "minimax",
+   "mistral",
+   "muse"
+  ],
+  "lang": "Go",
+  "archived": false
+ },
+ "ggml-org/llama.cpp": {
+  "queries": [
+   "repo:wandb/wandb repo:huggingface/trackio repo:vllm-project/vllm repo:sgl-project/sglang repo:ggml-org/llama.cpp repo:ollama/ollama repo:PriorLabs/TabPFN"
+  ],
+  "stars": 137258,
+  "forks": 26518,
+  "desc": "LLM inference in C/C++",
+  "created": "2023-03-10",
+  "pushed": "2026-12-04",
+  "topics": [
+   "ggml"
+  ],
+  "lang": "C++",
+  "archived": false
+ },
+ "vllm-project/vllm": {
+  "queries": [
+   "repo:wandb/wandb repo:huggingface/trackio repo:vllm-project/vllm repo:sgl-project/sglang repo:ggml-org/llama.cpp repo:ollama/ollama repo:PriorLabs/TabPFN"
+  ],
+  "stars": 98202,
+  "forks": 25719,
+  "desc": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+  "created": "2023-02-09",
+  "pushed": "2026-12-04",
+  "topics": [
+   "amd",
+   "blackwell",
+   "cuda",
+   "deepseek",
+   "deepseek-v3",
+   "gpt",
+   "gpt-oss",
+   "inference",
+   "kimi",
+   "llama",
+   "llm",
+   "llm-serving"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "sgl-project/sglang": {
+  "queries": [
+   "repo:wandb/wandb repo:huggingface/trackio repo:vllm-project/vllm repo:sgl-project/sglang repo:ggml-org/llama.cpp repo:ollama/ollama repo:PriorLabs/TabPFN"
+  ],
+  "stars": 39395,
+  "forks": 11136,
+  "desc": "SGLang is a high-performance serving framework for large language models and multimodal models.",
+  "created": "2024-01-08",
+  "pushed": "2026-12-04",
+  "topics": [
+   "attention",
+   "blackwell",
+   "cuda",
+   "deepseek",
+   "diffusion",
+   "glm",
+   "gpt-oss",
+   "inference",
+   "llama",
+   "llm",
+   "minimax",
+   "moe"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "wandb/wandb": {
+  "queries": [
+   "repo:wandb/wandb repo:huggingface/trackio repo:vllm-project/vllm repo:sgl-project/sglang repo:ggml-org/llama.cpp repo:ollama/ollama repo:PriorLabs/TabPFN"
+  ],
+  "stars": 11353,
+  "forks": 930,
+  "desc": "The AI developer platform. Use Weights & Biases to train and fine-tune models, and manage models from experimentation to production.",
+  "created": "2017-03-24",
+  "pushed": "2026-12-04",
+  "topics": [
+   "ai",
+   "collaboration",
+   "data-science",
+   "data-versioning",
+   "deep-learning",
+   "experiment-track",
+   "hyperparameter-optimization",
+   "hyperparameter-search",
+   "hyperparameter-tuning",
+   "jax",
+   "keras",
+   "machine-learning"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "PriorLabs/TabPFN": {
+  "queries": [
+   "repo:wandb/wandb repo:huggingface/trackio repo:vllm-project/vllm repo:sgl-project/sglang repo:ggml-org/llama.cpp repo:ollama/ollama repo:PriorLabs/TabPFN"
+  ],
+  "stars": 8587,
+  "forks": 838,
+  "desc": "\u26a1 TabPFN: Foundation Model for Tabular Data \u26a1",
+  "created": "2022-07-01",
+  "pushed": "2026-12-04",
+  "topics": [
+   "data-science",
+   "foundation-models",
+   "machine-learning",
+   "tabpfn",
+   "tabular-data"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "scikit-learn/scikit-learn": {
+  "queries": [
+   "repo:scikit-learn/scikit-learn repo:dmlc/xgboost repo:microsoft/LightGBM repo:autogluon/autogluon repo:openai/mle-bench repo:WecoAI/aideml repo:huggingface/smolagents"
+  ],
+  "stars": 68482,
+  "forks": 27760,
+  "desc": "scikit-learn: machine learning in Python",
+  "created": "2010-08-17",
+  "pushed": "2026-12-04",
+  "topics": [
+   "data-analysis",
+   "data-science",
+   "machine-learning",
+   "python",
+   "statistics"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "huggingface/smolagents": {
+  "queries": [
+   "repo:scikit-learn/scikit-learn repo:dmlc/xgboost repo:microsoft/LightGBM repo:autogluon/autogluon repo:openai/mle-bench repo:WecoAI/aideml repo:huggingface/smolagents"
+  ],
+  "stars": 30666,
+  "forks": 3283,
+  "desc": "\ud83e\udd17 smolagents: a barebones library for agents that think in code.",
+  "created": "2024-12-05",
+  "pushed": "2026-12-04",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "dmlc/xgboost": {
+  "queries": [
+   "repo:scikit-learn/scikit-learn repo:dmlc/xgboost repo:microsoft/LightGBM repo:autogluon/autogluon repo:openai/mle-bench repo:WecoAI/aideml repo:huggingface/smolagents"
+  ],
+  "stars": 29057,
+  "forks": 9003,
+  "desc": "Scalable, Portable and Distributed Gradient Boosting (GBDT, GBRT or GBM) Library,  for Python, R, Java, Scala, C and more. Runs on single machine, Hadoop, Spark, Dask, Flink and DataFlow",
+  "created": "2014-02-06",
+  "pushed": "2026-12-04",
+  "topics": [
+   "distributed-systems",
+   "gbdt",
+   "gbm",
+   "gbrt",
+   "machine-learning",
+   "xgboost"
+  ],
+  "lang": "C++",
+  "archived": false
+ },
+ "autogluon/autogluon": {
+  "queries": [
+   "repo:scikit-learn/scikit-learn repo:dmlc/xgboost repo:microsoft/LightGBM repo:autogluon/autogluon repo:openai/mle-bench repo:WecoAI/aideml repo:huggingface/smolagents"
+  ],
+  "stars": 10856,
+  "forks": 1223,
+  "desc": "Fast and Accurate ML in 3 Lines of Code",
+  "created": "2019-07-29",
+  "pushed": "2026-12-01",
+  "topics": [
+   "autogluon",
+   "automated-machine-learning",
+   "automl",
+   "computer-vision",
+   "data-science",
+   "deep-learning",
+   "ensemble-learning",
+   "forecasting",
+   "gluon",
+   "hyperparameter-optimization",
+   "machine-learning",
+   "natural-language-processing"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "openai/mle-bench": {
+  "queries": [
+   "repo:scikit-learn/scikit-learn repo:dmlc/xgboost repo:microsoft/LightGBM repo:autogluon/autogluon repo:openai/mle-bench repo:WecoAI/aideml repo:huggingface/smolagents"
+  ],
+  "stars": 1811,
+  "forks": 268,
+  "desc": "MLE-bench is a benchmark for measuring how well AI agents perform at machine learning engineering",
+  "created": "2024-10-08",
+  "pushed": "2026-04-24",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "WecoAI/aideml": {
+  "queries": [
+   "repo:scikit-learn/scikit-learn repo:dmlc/xgboost repo:microsoft/LightGBM repo:autogluon/autogluon repo:openai/mle-bench repo:WecoAI/aideml repo:huggingface/smolagents"
+  ],
+  "stars": 1644,
+  "forks": 241,
+  "desc": "AIDE: an LLM agent for machine learning engineering - the research Weco grew out of. Referenced in OpenAI MLE-bench.",
+  "created": "2024-04-03",
+  "pushed": "2026-11-21",
+  "topics": [
+   "ai",
+   "ai-agents",
+   "automated-machine-learning",
+   "autonomous-agents",
+   "autoresearch",
+   "code-optimization",
+   "data-science",
+   "llm",
+   "machine-learning",
+   "self-improving-ai"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "duckdb/duckdb-skills": {
+  "queries": [
+   "repo:mlflow/skills repo:voxel51/fiftyone-skills repo:probabl-ai/skills repo:datarobot-oss/datarobot-agent-skills repo:duckdb/duckdb-skills repo:databricks/databricks-agent-skills repo:togethercomputer/skills"
+  ],
+  "stars": 628,
+  "forks": 41,
+  "desc": "",
+  "created": "2026-03-10",
+  "pushed": "2026-11-17",
+  "topics": [],
+  "lang": "Shell",
+  "archived": false
+ },
+ "databricks/databricks-agent-skills": {
+  "queries": [
+   "repo:mlflow/skills repo:voxel51/fiftyone-skills repo:probabl-ai/skills repo:datarobot-oss/datarobot-agent-skills repo:duckdb/duckdb-skills repo:databricks/databricks-agent-skills repo:togethercomputer/skills"
+  ],
+  "stars": 425,
+  "forks": 109,
+  "desc": "Databricks AI Tools: skills and plugins for building on Databricks with Claude Code, Cursor, Codex, GitHub Copilot, and other AI coding agents.",
+  "created": "2026-01-14",
+  "pushed": "2026-12-04",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "mlflow/skills": {
+  "queries": [
+   "repo:mlflow/skills repo:voxel51/fiftyone-skills repo:probabl-ai/skills repo:datarobot-oss/datarobot-agent-skills repo:duckdb/duckdb-skills repo:databricks/databricks-agent-skills repo:togethercomputer/skills"
+  ],
+  "stars": 93,
+  "forks": 31,
+  "desc": "",
+  "created": "2026-01-14",
+  "pushed": "2026-12-03",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "voxel51/fiftyone-skills": {
+  "queries": [
+   "repo:mlflow/skills repo:voxel51/fiftyone-skills repo:probabl-ai/skills repo:datarobot-oss/datarobot-agent-skills repo:duckdb/duckdb-skills repo:databricks/databricks-agent-skills repo:togethercomputer/skills"
+  ],
+  "stars": 49,
+  "forks": 11,
+  "desc": "",
+  "created": "2025-12-18",
+  "pushed": "2026-11-23",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "togethercomputer/skills": {
+  "queries": [
+   "repo:mlflow/skills repo:voxel51/fiftyone-skills repo:probabl-ai/skills repo:datarobot-oss/datarobot-agent-skills repo:duckdb/duckdb-skills repo:databricks/databricks-agent-skills repo:togethercomputer/skills"
+  ],
+  "stars": 43,
+  "forks": 9,
+  "desc": "Skills to help your coding agents use Together AI products.",
+  "created": "2026-03-31",
+  "pushed": "2026-12-03",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "datarobot-oss/datarobot-agent-skills": {
+  "queries": [
+   "repo:mlflow/skills repo:voxel51/fiftyone-skills repo:probabl-ai/skills repo:datarobot-oss/datarobot-agent-skills repo:duckdb/duckdb-skills repo:databricks/databricks-agent-skills repo:togethercomputer/skills"
+  ],
+  "stars": 34,
+  "forks": 27,
+  "desc": "Bring DataRobot platform capabilities to your coding agents",
+  "created": "2025-12-14",
+  "pushed": "2026-12-04",
+  "topics": [
+   "agy-plugin",
+   "agy-skill",
+   "antigravity-plugin",
+   "antigravity-skill",
+   "antigravity-skills",
+   "chatgpt-plugin",
+   "claude-skills",
+   "codex-plugin",
+   "codex-skill",
+   "codex-skills",
+   "cursor-plugins",
+   "gemini-cli-extension"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "anthropics/claude-plugins-official": {
+  "queries": [
+   "repo:awslabs/agent-plugins repo:anthropics/knowledge-work-plugins repo:anthropics/claude-plugins-official repo:nebius/skills repo:ultralytics/skills repo:NVIDIA/skills repo:amd/skills"
+  ],
+  "stars": 49143,
+  "forks": 5200,
+  "desc": "Official, Anthropic-managed directory of high quality Claude Code Plugins.",
+  "created": "2025-11-20",
+  "pushed": "2026-12-04",
+  "topics": [
+   "claude-code",
+   "mcp",
+   "skills"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "anthropics/knowledge-work-plugins": {
+  "queries": [
+   "repo:awslabs/agent-plugins repo:anthropics/knowledge-work-plugins repo:anthropics/claude-plugins-official repo:nebius/skills repo:ultralytics/skills repo:NVIDIA/skills repo:amd/skills"
+  ],
+  "stars": 37606,
+  "forks": 4191,
+  "desc": "Open source repository of plugins primarily intended for knowledge workers to use in Claude Cowork",
+  "created": "2026-01-23",
+  "pushed": "2026-12-04",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "NVIDIA/skills": {
+  "queries": [
+   "repo:awslabs/agent-plugins repo:anthropics/knowledge-work-plugins repo:anthropics/claude-plugins-official repo:nebius/skills repo:ultralytics/skills repo:NVIDIA/skills repo:amd/skills"
+  ],
+  "stars": 4334,
+  "forks": 593,
+  "desc": "Agent Skills and plugins for NVIDIA products \u2014 install into Claude Code, Codex, and other coding agents to run Physical AI, robotics, simulation, CUDA, and RAG workflows end to end.",
+  "created": "2026-02-25",
+  "pushed": "2026-12-03",
+  "topics": [
+   "agent-skills",
+   "agentic-ai",
+   "ai-agents",
+   "claude-code",
+   "codex",
+   "coding-agents",
+   "cuda",
+   "developer-tools",
+   "llm",
+   "omniverse",
+   "physical-ai",
+   "rag"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "awslabs/agent-plugins": {
+  "queries": [
+   "repo:awslabs/agent-plugins repo:anthropics/knowledge-work-plugins repo:anthropics/claude-plugins-official repo:nebius/skills repo:ultralytics/skills repo:NVIDIA/skills repo:amd/skills"
+  ],
+  "stars": 958,
+  "forks": 180,
+  "desc": "Agent Plugins for AWS equip AI coding agents with the skills to help you architect, deploy, and operate on AWS.",
+  "created": "2026-02-05",
+  "pushed": "2026-12-03",
+  "topics": [
+   "agent-plugins",
+   "agent-skills",
+   "agents",
+   "aws",
+   "coding-agent-skills",
+   "coding-agents"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "amd/skills": {
+  "queries": [
+   "repo:awslabs/agent-plugins repo:anthropics/knowledge-work-plugins repo:anthropics/claude-plugins-official repo:nebius/skills repo:ultralytics/skills repo:NVIDIA/skills repo:amd/skills"
+  ],
+  "stars": 525,
+  "forks": 50,
+  "desc": "Official AMD catalog of AI agent skills. Empower your AI agents with AMD's optimized SW stack.",
+  "created": "2026-04-08",
+  "pushed": "2026-12-04",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "ultralytics/skills": {
+  "queries": [
+   "repo:awslabs/agent-plugins repo:anthropics/knowledge-work-plugins repo:anthropics/claude-plugins-official repo:nebius/skills repo:ultralytics/skills repo:NVIDIA/skills repo:amd/skills"
+  ],
+  "stars": 46,
+  "forks": 0,
+  "desc": "Agent skills for Ultralytics YOLO, covering models, datasets, training, tuning, inference, tracking, and export.",
+  "created": "2026-08-11",
+  "pushed": "2026-12-02",
+  "topics": [
+   "agent-skills",
+   "claude-code",
+   "codex",
+   "computer-vision",
+   "cursor",
+   "deep-learning",
+   "gemini-cli",
+   "image-segmentation",
+   "machine-learning",
+   "model-deployment",
+   "model-training",
+   "object-detection"
+  ],
+  "lang": null,
+  "archived": false
+ },
+ "nebius/skills": {
+  "queries": [
+   "repo:awslabs/agent-plugins repo:anthropics/knowledge-work-plugins repo:anthropics/claude-plugins-official repo:nebius/skills repo:ultralytics/skills repo:NVIDIA/skills repo:amd/skills"
+  ],
+  "stars": 21,
+  "forks": 0,
+  "desc": "Official Nebius AI Cloud agent skills for Claude Code, Codex, Cursor and other AI agents: run GPU jobs, deploy vLLM endpoints, check H100/B200 capacity and costs via the nebius CLI",
+  "created": "2026-08-20",
+  "pushed": "2026-10-26",
+  "topics": [
+   "agent-skills",
+   "ai-agents",
+   "claude-code",
+   "claude-code-plugin",
+   "claude-skills",
+   "cli",
+   "codex",
+   "codex-plugin",
+   "codex-skills",
+   "devops",
+   "fine-tuning",
+   "gpu-cloud"
+  ],
+  "lang": "Shell",
+  "archived": false
+ },
+ "OpenDCAI/DataFlow": {
+  "queries": [
+   "repo:boeschj/ml-intern-plugin repo:proyecto26/autoresearch-ai-plugin repo:jananthan30/ml-pipeline repo:param087/agent-ml-skills repo:Optim-Agent/optim-agent repo:OpenDCAI/DataFlow repo:Kiln-AI/Kiln"
+  ],
+  "stars": 8700,
+  "forks": 1213,
+  "desc": "[SIGMOD'27] Easy Data Preparation with latest LLMs-based Operators and Pipelines.",
+  "created": "2024-10-13",
+  "pushed": "2026-11-25",
+  "topics": [
+   "data",
+   "data-agent",
+   "data-cleaning",
+   "data-pipelines",
+   "data-processing",
+   "data-science",
+   "data-synthesis",
+   "gradio-interface",
+   "llms",
+   "operators",
+   "quick-data-processing",
+   "sglang-bankend"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "Kiln-AI/Kiln": {
+  "queries": [
+   "repo:boeschj/ml-intern-plugin repo:proyecto26/autoresearch-ai-plugin repo:jananthan30/ml-pipeline repo:param087/agent-ml-skills repo:Optim-Agent/optim-agent repo:OpenDCAI/DataFlow repo:Kiln-AI/Kiln"
+  ],
+  "stars": 5320,
+  "forks": 407,
+  "desc": "Build, Evaluate, and Optimize AI Systems. Includes evals, RAG, agents, fine-tuning, synthetic data generation, dataset management, MCP, and more.",
+  "created": "2024-07-23",
+  "pushed": "2026-12-04",
+  "topics": [
+   "ai",
+   "chain-of-thought",
+   "collaboration",
+   "dataset-generation",
+   "evals",
+   "evaluation",
+   "evaluation-framework",
+   "fine-tuning",
+   "machine-learning",
+   "macos",
+   "mcp",
+   "ml"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "Optim-Agent/optim-agent": {
+  "queries": [
+   "repo:boeschj/ml-intern-plugin repo:proyecto26/autoresearch-ai-plugin repo:jananthan30/ml-pipeline repo:param087/agent-ml-skills repo:Optim-Agent/optim-agent repo:OpenDCAI/DataFlow repo:Kiln-AI/Kiln"
+  ],
+  "stars": 798,
+  "forks": 44,
+  "desc": "LLM agents as your hyperparameter optimizer.",
+  "created": "2026-07-07",
+  "pushed": "2026-08-14",
+  "topics": [
+   "agent-skills",
+   "ai-agents",
+   "automl",
+   "claude-code",
+   "codex-cli",
+   "developer-tools",
+   "hyperparameter-optimization",
+   "machine-learning",
+   "optimization",
+   "skill"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "param087/agent-ml-skills": {
+  "queries": [
+   "repo:boeschj/ml-intern-plugin repo:proyecto26/autoresearch-ai-plugin repo:jananthan30/ml-pipeline repo:param087/agent-ml-skills repo:Optim-Agent/optim-agent repo:OpenDCAI/DataFlow repo:Kiln-AI/Kiln"
+  ],
+  "stars": 14,
+  "forks": 0,
+  "desc": "Production-grade Machine Learning, Data Science & MLOps skills for AI coding agents (Codex, Claude Code, Cursor, OpenCode). One npx command to install.",
+  "created": "2026-06-06",
+  "pushed": "2026-06-06",
+  "topics": [
+   "agent-skills",
+   "ai-agents",
+   "claude-code",
+   "codex",
+   "cursor",
+   "data-science",
+   "llm",
+   "machine-learning",
+   "mlops",
+   "opencode",
+   "pytorch",
+   "scikit-learn"
+  ],
+  "lang": "JavaScript",
+  "archived": false
+ },
+ "proyecto26/autoresearch-ai-plugin": {
+  "queries": [
+   "repo:boeschj/ml-intern-plugin repo:proyecto26/autoresearch-ai-plugin repo:jananthan30/ml-pipeline repo:param087/agent-ml-skills repo:Optim-Agent/optim-agent repo:OpenDCAI/DataFlow repo:Kiln-AI/Kiln"
+  ],
+  "stars": 12,
+  "forks": 2,
+  "desc": "AI Agent plugin for Autoresearch with AI (Claude, OpenClaw, etc) to improve anything!",
+  "created": "2026-03-21",
+  "pushed": "2026-07-18",
+  "topics": [
+   "ai-agent",
+   "autonomous-agents",
+   "autoresearch",
+   "benchmarking",
+   "claude-ai",
+   "claude-code",
+   "claude-code-plugin",
+   "claude-code-skill",
+   "claude-code-skills",
+   "claude-skills",
+   "cuda",
+   "deep-learning"
+  ],
+  "lang": "Shell",
+  "archived": false
+ },
+ "jananthan30/ml-pipeline": {
+  "queries": [
+   "repo:boeschj/ml-intern-plugin repo:proyecto26/autoresearch-ai-plugin repo:jananthan30/ml-pipeline repo:param087/agent-ml-skills repo:Optim-Agent/optim-agent repo:OpenDCAI/DataFlow repo:Kiln-AI/Kiln"
+  ],
+  "stars": 3,
+  "forks": 1,
+  "desc": "Stops coding agents from jumping straight to model training. A strict 16-step, data-first ML pipeline with user-permission gates, marimo notebooks, and matplotlib visuals at every step. Works in Claud",
+  "created": "2026-08-14",
+  "pushed": "2026-12-02",
+  "topics": [
+   "agent-skills",
+   "claude-code",
+   "codex",
+   "data-leakage",
+   "data-science",
+   "developer-tools",
+   "eda",
+   "machine-learning",
+   "marimo",
+   "matplotlib",
+   "ml-pipeline",
+   "mlops"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "boeschj/ml-intern-plugin": {
+  "queries": [
+   "repo:boeschj/ml-intern-plugin repo:proyecto26/autoresearch-ai-plugin repo:jananthan30/ml-pipeline repo:param087/agent-ml-skills repo:Optim-Agent/optim-agent repo:OpenDCAI/DataFlow repo:Kiln-AI/Kiln"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "Autonomous ML-engineering agent for Claude Code, a port of Hugging Face ml-intern. Researches papers, audits datasets, writes training code, submits Hugging Face Jobs GPU runs, fine-tunes LLMs  and mo",
+  "created": "2026-07-16",
+  "pushed": "2026-07-25",
+  "topics": [
+   "agent-skills",
+   "ai-agents",
+   "anthropic",
+   "claude",
+   "claude-code",
+   "claude-code-plugin",
+   "deep-learning",
+   "developer-tools",
+   "fine-tuning",
+   "gpu",
+   "huggingface",
+   "llm"
+  ],
+  "lang": "Python",
+  "archived": false
+ }
+}

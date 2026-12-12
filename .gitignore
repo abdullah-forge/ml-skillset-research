@@ -1,0 +1,5 @@
+# rebuilt by pilot/make_tasks.py (byte-identical), or local only
+pilot/.venv/
+pilot/tasks/
+pilot/runs/
+__pycache__/

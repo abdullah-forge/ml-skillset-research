@@ -1,0 +1,780 @@
+{
+ "rasbt/LLMs-from-scratch": {
+  "queries": [
+   "repo:mlabonne/llm-course repo:rasbt/LLMs-from-scratch repo:karpathy/nn-zero-to-hero repo:microsoft/ML-For-Beginners repo:ageron/handson-ml3 repo:huggingface/smol-course repo:unslothai/notebooks"
+  ],
+  "stars": 109550,
+  "forks": 16929,
+  "desc": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step",
+  "created": "2023-07-23",
+  "pushed": "2026-12-02",
+  "topics": [
+   "ai",
+   "artificial-intelligence",
+   "attention-mechanism",
+   "deep-learning",
+   "finetuning",
+   "from-scratch",
+   "generative-ai",
+   "gpt",
+   "instruction-tuning",
+   "language-model",
+   "large-language-models",
+   "llm"
+  ],
+  "lang": "Jupyter Notebook",
+  "archived": false
+ },
+ "microsoft/ML-For-Beginners": {
+  "queries": [
+   "repo:mlabonne/llm-course repo:rasbt/LLMs-from-scratch repo:karpathy/nn-zero-to-hero repo:microsoft/ML-For-Beginners repo:ageron/handson-ml3 repo:huggingface/smol-course repo:unslothai/notebooks"
+  ],
+  "stars": 92624,
+  "forks": 23024,
+  "desc": "12 weeks, 26 lessons, 52 quizzes, classic Machine Learning for all",
+  "created": "2021-03-03",
+  "pushed": "2026-12-02",
+  "topics": [
+   "data-science",
+   "education",
+   "machine-learning",
+   "machine-learning-algorithms",
+   "machinelearning",
+   "machinelearning-python",
+   "microsoft-for-beginners",
+   "ml",
+   "python",
+   "r",
+   "scikit-learn",
+   "scikit-learn-python"
+  ],
+  "lang": "Jupyter Notebook",
+  "archived": false
+ },
+ "mlabonne/llm-course": {
+  "queries": [
+   "repo:mlabonne/llm-course repo:rasbt/LLMs-from-scratch repo:karpathy/nn-zero-to-hero repo:microsoft/ML-For-Beginners repo:ageron/handson-ml3 repo:huggingface/smol-course repo:unslothai/notebooks"
+  ],
+  "stars": 85477,
+  "forks": 9938,
+  "desc": "Course to get into Large Language Models (LLMs) with roadmaps and Colab notebooks.",
+  "created": "2023-06-17",
+  "pushed": "2026-02-05",
+  "topics": [
+   "course",
+   "large-language-models",
+   "llm",
+   "machine-learning",
+   "roadmap"
+  ],
+  "lang": null,
+  "archived": false
+ },
+ "karpathy/nn-zero-to-hero": {
+  "queries": [
+   "repo:mlabonne/llm-course repo:rasbt/LLMs-from-scratch repo:karpathy/nn-zero-to-hero repo:microsoft/ML-For-Beginners repo:ageron/handson-ml3 repo:huggingface/smol-course repo:unslothai/notebooks"
+  ],
+  "stars": 26172,
+  "forks": 3794,
+  "desc": "Neural Networks: Zero to Hero",
+  "created": "2022-09-08",
+  "pushed": "2024-08-18",
+  "topics": [],
+  "lang": "Jupyter Notebook",
+  "archived": false
+ },
+ "ageron/handson-ml3": {
+  "queries": [
+   "repo:mlabonne/llm-course repo:rasbt/LLMs-from-scratch repo:karpathy/nn-zero-to-hero repo:microsoft/ML-For-Beginners repo:ageron/handson-ml3 repo:huggingface/smol-course repo:unslothai/notebooks"
+  ],
+  "stars": 14623,
+  "forks": 5431,
+  "desc": "A series of Jupyter notebooks that walk you through the fundamentals of Machine Learning and Deep Learning in Python using Scikit-Learn, Keras and TensorFlow 2.",
+  "created": "2022-02-19",
+  "pushed": "2026-10-06",
+  "topics": [],
+  "lang": "Jupyter Notebook",
+  "archived": false
+ },
+ "huggingface/smol-course": {
+  "queries": [
+   "repo:mlabonne/llm-course repo:rasbt/LLMs-from-scratch repo:karpathy/nn-zero-to-hero repo:microsoft/ML-For-Beginners repo:ageron/handson-ml3 repo:huggingface/smol-course repo:unslothai/notebooks"
+  ],
+  "stars": 6822,
+  "forks": 2283,
+  "desc": "A course on aligning smol models.",
+  "created": "2024-11-25",
+  "pushed": "2026-11-17",
+  "topics": [],
+  "lang": "Jupyter Notebook",
+  "archived": false
+ },
+ "unslothai/notebooks": {
+  "queries": [
+   "repo:mlabonne/llm-course repo:rasbt/LLMs-from-scratch repo:karpathy/nn-zero-to-hero repo:microsoft/ML-For-Beginners repo:ageron/handson-ml3 repo:huggingface/smol-course repo:unslothai/notebooks"
+  ],
+  "stars": 5883,
+  "forks": 989,
+  "desc": "250+ Fine-tuning & RL Notebooks for text, vision, audio, embedding, TTS models.",
+  "created": "2024-12-08",
+  "pushed": "2026-12-04",
+  "topics": [
+   "unsloth"
+  ],
+  "lang": "Jupyter Notebook",
+  "archived": false
+ },
+ "jakevdp/PythonDataScienceHandbook": {
+  "queries": [
+   "repo:datawhalechina/self-llm repo:Hannibal046/Awesome-LLM repo:stas00/ml-engineering repo:chiphuyen/aie-book repo:jakevdp/PythonDataScienceHandbook repo:DataTalksClub/mlops-zoomcamp repo:probabl-ai/skrub"
+  ],
+  "stars": 50549,
+  "forks": 19148,
+  "desc": "Python Data Science Handbook: full text in Jupyter Notebooks",
+  "created": "2016-08-10",
+  "pushed": "2024-06-26",
+  "topics": [
+   "jupyter-notebook",
+   "matplotlib",
+   "numpy",
+   "pandas",
+   "python",
+   "scikit-learn"
+  ],
+  "lang": "Jupyter Notebook",
+  "archived": false
+ },
+ "datawhalechina/self-llm": {
+  "queries": [
+   "repo:datawhalechina/self-llm repo:Hannibal046/Awesome-LLM repo:stas00/ml-engineering repo:chiphuyen/aie-book repo:jakevdp/PythonDataScienceHandbook repo:DataTalksClub/mlops-zoomcamp repo:probabl-ai/skrub"
+  ],
+  "stars": 32927,
+  "forks": 3175,
+  "desc": "\u300a\u5f00\u6e90\u5927\u6a21\u578b\u98df\u7528\u6307\u5357\u300b\u9488\u5bf9\u4e2d\u56fd\u5b9d\u5b9d\u91cf\u8eab\u6253\u9020\u7684\u57fa\u4e8eLinux\u73af\u5883\u5feb\u901f\u5fae\u8c03\uff08\u5168\u53c2\u6570/Lora\uff09\u3001\u90e8\u7f72\u56fd\u5185\u5916\u5f00\u6e90\u5927\u6a21\u578b\uff08LLM\uff09/\u591a\u6a21\u6001\u5927\u6a21\u578b\uff08MLLM\uff09\u6559\u7a0b",
+  "created": "2023-11-16",
+  "pushed": "2026-11-17",
+  "topics": [
+   "chatglm",
+   "chatglm3",
+   "gemma-2b-it",
+   "glm-4",
+   "internlm2",
+   "llama3",
+   "llm",
+   "lora",
+   "minicpm",
+   "q-wen",
+   "qwen",
+   "qwen1-5"
+  ],
+  "lang": "Jupyter Notebook",
+  "archived": false
+ },
+ "Hannibal046/Awesome-LLM": {
+  "queries": [
+   "repo:datawhalechina/self-llm repo:Hannibal046/Awesome-LLM repo:stas00/ml-engineering repo:chiphuyen/aie-book repo:jakevdp/PythonDataScienceHandbook repo:DataTalksClub/mlops-zoomcamp repo:probabl-ai/skrub"
+  ],
+  "stars": 27535,
+  "forks": 2799,
+  "desc": "Awesome-LLM: a curated list of Large Language Model",
+  "created": "2023-02-17",
+  "pushed": "2025-07-31",
+  "topics": [],
+  "lang": null,
+  "archived": false
+ },
+ "stas00/ml-engineering": {
+  "queries": [
+   "repo:datawhalechina/self-llm repo:Hannibal046/Awesome-LLM repo:stas00/ml-engineering repo:chiphuyen/aie-book repo:jakevdp/PythonDataScienceHandbook repo:DataTalksClub/mlops-zoomcamp repo:probabl-ai/skrub"
+  ],
+  "stars": 19774,
+  "forks": 1307,
+  "desc": "Machine Learning Engineering Open Book",
+  "created": "2020-09-02",
+  "pushed": "2026-11-28",
+  "topics": [
+   "ai",
+   "debugging",
+   "gpus",
+   "inference",
+   "large-language-models",
+   "llm",
+   "machine-learning",
+   "machine-learning-engineering",
+   "mlops",
+   "network",
+   "pytorch",
+   "scalability"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "chiphuyen/aie-book": {
+  "queries": [
+   "repo:datawhalechina/self-llm repo:Hannibal046/Awesome-LLM repo:stas00/ml-engineering repo:chiphuyen/aie-book repo:jakevdp/PythonDataScienceHandbook repo:DataTalksClub/mlops-zoomcamp repo:probabl-ai/skrub"
+  ],
+  "stars": 18512,
+  "forks": 2721,
+  "desc": "[WIP] Resources for AI engineers. Also contains supporting materials for the book AI Engineering (Chip Huyen, 2025)",
+  "created": "2024-12-03",
+  "pushed": "2026-07-03",
+  "topics": [],
+  "lang": "Jupyter Notebook",
+  "archived": false
+ },
+ "DataTalksClub/mlops-zoomcamp": {
+  "queries": [
+   "repo:datawhalechina/self-llm repo:Hannibal046/Awesome-LLM repo:stas00/ml-engineering repo:chiphuyen/aie-book repo:jakevdp/PythonDataScienceHandbook repo:DataTalksClub/mlops-zoomcamp repo:probabl-ai/skrub"
+  ],
+  "stars": 15630,
+  "forks": 3092,
+  "desc": "Free MLOps course from DataTalks.Club. Register here \ud83d\udc47\ud83c\udffc to get notified about the next cohort",
+  "created": "2021-10-21",
+  "pushed": "2026-11-26",
+  "topics": [
+   "machine-learning",
+   "mlops",
+   "model-deployment",
+   "model-monitoring",
+   "workflow-orchestration"
+  ],
+  "lang": "Jupyter Notebook",
+  "archived": false
+ },
+ "catboost/catboost": {
+  "queries": [
+   "repo:volcengine/verl repo:modelscope/data-juicer repo:great-expectations/great_expectations repo:ydataai/ydata-profiling repo:microsoft/presidio repo:huggingface/trackio repo:catboost/catboost"
+  ],
+  "stars": 9233,
+  "forks": 1365,
+  "desc": "A fast, scalable, high performance Gradient Boosting on Decision Trees library, used for ranking, classification, regression and other machine learning tasks for Python, R, Java, C++. Supports computa",
+  "created": "2017-07-18",
+  "pushed": "2026-12-04",
+  "topics": [
+   "big-data",
+   "catboost",
+   "categorical-features",
+   "coreml",
+   "cuda",
+   "data-mining",
+   "data-science",
+   "decision-trees",
+   "gbdt",
+   "gbm",
+   "gpu",
+   "gpu-computing"
+  ],
+  "lang": "C++",
+  "archived": false
+ },
+ "probabl-ai/skore-skills": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 154,
+  "forks": 9,
+  "desc": "Tabular Data Science Skills for guardrailing AI Agents",
+  "created": "2026-05-05",
+  "pushed": "2026-11-20",
+  "topics": [
+   "data-science",
+   "machine-learning",
+   "scikit-learn",
+   "skills"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "shadokan87/fragola_and_probabl_skills_demo": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 1,
+  "forks": 0,
+  "desc": "Comparison of performances for an agent created with fragola-ai with and without using :probabl skills",
+  "created": "2026-06-16",
+  "pushed": "2026-06-24",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "probabl-ai/pi-skill-lifecycle": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 1,
+  "forks": 1,
+  "desc": "OpenCode-style skill loading for Pi: a skill tool, a binding protocol in the prompt, and archiving of loaded skill bodies. No configuration required.",
+  "created": "2026-10-02",
+  "pushed": "2026-10-10",
+  "topics": [
+   "agent-skills",
+   "ai-agents",
+   "context-management",
+   "llm",
+   "opencode",
+   "pi",
+   "pi-agent",
+   "pi-extension",
+   "pi-package",
+   "typescript"
+  ],
+  "lang": "TypeScript",
+  "archived": false
+ },
+ "duolaAmengweb3/probable-trader-skill": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 1,
+  "forks": 0,
+  "desc": "OpenClaw Skill for trading prediction markets on Probable Markets (BSC)",
+  "created": "2026-03-04",
+  "pushed": "2026-03-04",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "francoisgoupil/skills-bench": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "Benchmark model \u00d7 Probabl skills on tabular ML use cases",
+  "created": "2026-06-21",
+  "pushed": "2026-06-21",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "eotn00/ProbablyStolen-ScavengerSkills": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "\u62fe\u8352\u62d3\u5c55\uff1a\u6df1\u7a7a\u5f53\u94fa\u6b63\u5f0f\u7248\u4e0b\u8f7d\u4e0e\u95ee\u9898\u53cd\u9988 / Scavenging Expansion releases and support",
+  "created": "2026-11-10",
+  "pushed": "2026-11-10",
+  "topics": [],
+  "lang": null,
+  "archived": false
+ },
+ "sinsukehlab/probable-umbrella": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "skills/hello-github-actions",
+  "created": "2022-06-24",
+  "pushed": "2022-07-08",
+  "topics": [],
+  "lang": null,
+  "archived": false
+ },
+ "a679591/probable-engine": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "skills-communicate-using-markdown",
+  "created": "2025-05-18",
+  "pushed": "2025-12-01",
+  "topics": [],
+  "lang": null,
+  "archived": false
+ },
+ "sinsukehlab/probable-parakeet": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "skills/release-based-workflow",
+  "created": "2022-07-25",
+  "pushed": "2022-08-10",
+  "topics": [],
+  "lang": "JavaScript",
+  "archived": false
+ },
+ "costrict-plugins-repo/github-trending-probabl-skills": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "costrict-plugins mirror of github-trending-probabl-skills (auto-generated, do not edit)",
+  "created": "2026-10-20",
+  "pushed": "2026-11-23",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "billjohntoo/probable-octo-train": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "My First skills course",
+  "created": "2023-04-22",
+  "pushed": "2026-07-01",
+  "topics": [],
+  "lang": null,
+  "archived": false
+ },
+ "ternencescott/probable-skills": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "",
+  "created": "2026-03-03",
+  "pushed": "2026-03-03",
+  "topics": [],
+  "lang": "TypeScript",
+  "archived": false
+ },
+ "Pixel-Phish/probable-octo-pancake": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "GitHub Skills: Introduction to CodeQL",
+  "created": "2025-06-18",
+  "pushed": "2025-12-01",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "jahangeer608/probable-parakeet": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "Artificial Intelligence student showcasing projects, skills, and continuous learning in AI, Machine Learning, and Python.",
+  "created": "2026-06-25",
+  "pushed": "2026-06-25",
+  "topics": [],
+  "lang": null,
+  "archived": false
+ },
+ "siddav83/probable-robot": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "Learning project: Building a full-stack application with React, Express, and form validation to improve my development skills",
+  "created": "2025-10-21",
+  "pushed": "2026-02-14",
+  "topics": [],
+  "lang": "TypeScript",
+  "archived": false
+ },
+ "mm4579610-netizen/probable-bassoon": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "https://github.com/Jakeschincariol/duel-skill.git",
+  "created": "2026-11-29",
+  "pushed": "2026-11-29",
+  "topics": [],
+  "lang": null,
+  "archived": false
+ },
+ "lianggong1875-afk/probably-stolen-devkit": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "Probably Stolen mod devkit: knowledge base, AI skills and tooling for Unity Mono C# mods",
+  "created": "2026-11-27",
+  "pushed": "2026-12-04",
+  "topics": [],
+  "lang": "C#",
+  "archived": false
+ },
+ "cj-tww/probable-goggles": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "An alexa skill to help you track location of things within your homes.",
+  "created": "2019-01-10",
+  "pushed": "2019-01-10",
+  "topics": [],
+  "lang": null,
+  "archived": false
+ },
+ "probabl-ai/pi-skore": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "Single-install Pi distribution: bundles pi-skill-lifecycle, pi-ask-user-question, pi-thinking-fold and pi-web-access as one pinned package.",
+  "created": "2026-10-04",
+  "pushed": "2026-11-17",
+  "topics": [
+   "ai-agents",
+   "distribution",
+   "llm",
+   "meta-package",
+   "pi",
+   "pi-agent",
+   "pi-extension",
+   "pi-package"
+  ],
+  "lang": "JavaScript",
+  "archived": false
+ },
+ "goerge081/probable-spork": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "Aspiring AI Developer | Cybersecurity Enthusiast | Digital Marketer | Tech Innovator I'm passionate about learning technology, building AI-powered solutions, exploring cybersecurity, and creating digi",
+  "created": "2026-10-26",
+  "pushed": "2026-10-26",
+  "topics": [],
+  "lang": null,
+  "archived": false
+ },
+ "harshaljalwa-ctrl/probable-octo-robot": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "Passionate learner in digital marketing, content writing, and computer hardware. Exploring new skills and building practical projects to grow professionally. Open to opportunities in back office, data",
+  "created": "2026-05-03",
+  "pushed": "2026-05-03",
+  "topics": [],
+  "lang": null,
+  "archived": false
+ },
+ "OQHowler/probablity_with_poker_game": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "This is a fun way to test your probablity skill using the concept of poker.",
+  "created": "2025-09-03",
+  "pushed": "2025-09-03",
+  "topics": [],
+  "lang": "JavaScript",
+  "archived": false
+ },
+ "Devanand2501/fcc-probablity-calculator": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "FreeCodeCamp's Python program simulates and analyzes probability scenarios. Learners build a Hat class for random draws, calculating probabilities of specific combinations. The experiment function tra",
+  "created": "2023-07-20",
+  "pushed": "2023-07-20",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "vansh-agarwal-art/Placement-Probablity-Checker": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "*PlaceIQ* is a student placement prediction web app. Enter a student's CGPA, skills, internships, and coding rating \u2014 it calculates their *placement probability (0\u2013100%)* and labels them High/Medium/L",
+  "created": "2026-02-24",
+  "pushed": "2026-02-25",
+  "topics": [],
+  "lang": "Hack",
+  "archived": false
+ },
+ "cloud-1104/probably-stolen-player": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "\u300a\u6df1\u7a7a\u5f53\u94fa\uff1a\u53ef\u80fd\u662f\u5077\u7684\u300b\uff08Probably Stolen\uff09\u7684\u6e38\u620f MCP \u914d\u5957 Skill\uff0c\u9644\u5b9e\u6218\u7ecf\u8425\u6307\u5357\u3001\u8fde\u63a5\u8bf4\u660e\u548c stdio \u6865\u63a5\u3002",
+  "created": "2026-11-11",
+  "pushed": "2026-11-11",
+  "topics": [],
+  "lang": "JavaScript",
+  "archived": false
+ },
+ "bilngd/probably-stolen-character-portraits-public": {
+  "queries": [
+   "probabl skills in:name,description"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "\u4e3a\u300a\u6df1\u7a7a\u5f53\u94fa / Probably Stolen\u300b\u5236\u4f5c 4\u00d7 \u89d2\u8272\u80f8\u50cf\u7acb\u7ed8\u7684 Agent Skill\uff1a1152\u00d7844\u300128\u201330 \u8272\u30012px \u63cf\u8fb9\uff0c\u751f\u56fe\u63a8\u8350\u8c46\u5305 Seedream 5.5",
+  "created": "2026-11-20",
+  "pushed": "2026-11-20",
+  "topics": [],
+  "lang": "Python",
+  "archived": false
+ },
+ "TranBaDat2607/claude-code-kaggle-grandmaster": {
+  "queries": [
+   "topic:claude-skills topic:kaggle"
+  ],
+  "stars": 4,
+  "forks": 0,
+  "desc": "Claude Code plugin that makes Claude a Kaggle Grandmaster teammate: leak-free CV, judged experiments, honest ensembles, free Kaggle GPUs and a live pane for your running kernels.",
+  "created": "2026-10-08",
+  "pushed": "2026-12-02",
+  "topics": [
+   "ai-agent",
+   "anthropic",
+   "catboost",
+   "claude",
+   "claude-code",
+   "claude-code-plugin",
+   "claude-skills",
+   "cross-validation",
+   "data-science",
+   "deep-learning",
+   "ensemble-learning",
+   "feature-engineering"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "bikemeardsley/where-my-hug": {
+  "queries": [
+   "topic:claude-skills topic:kaggle"
+  ],
+  "stars": 1,
+  "forks": 0,
+  "desc": "Where my hug at? Tell your AI agent what you want a model to do. It finds what Hugging Face, Kaggle, Zenodo, ModelScope and Roboflow already have for it, models and data alike, what to fine-tune, and ",
+  "created": "2026-10-03",
+  "pushed": "2026-11-16",
+  "topics": [
+   "agent-skills",
+   "antigravity-plugin",
+   "antigravity-skills",
+   "claude-code-plugin",
+   "claude-code-skill",
+   "claude-skills",
+   "codex-skill",
+   "copilot-cli",
+   "gemini-skills",
+   "hermes-skill",
+   "hugging-face",
+   "huggingface"
+  ],
+  "lang": "TypeScript",
+  "archived": false
+ },
+ "ssubbotin/kaggle-research-skills": {
+  "queries": [
+   "topic:claude-skills topic:kaggle"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "Research skills for Claude Code: looking past the frontier of the known, with a ledger of lessons the method re-reads (TRIZ-based researcher, invention council, research loop, LLM council, Kaggle camp",
+  "created": "2026-11-16",
+  "pushed": "2026-11-16",
+  "topics": [
+   "agent-skills",
+   "claude-code",
+   "claude-skills",
+   "kaggle",
+   "research",
+   "triz"
+  ],
+  "lang": "JavaScript",
+  "archived": false
+ },
+ "endgame302/video-notes": {
+  "queries": [
+   "topic:claude-skills topic:kaggle"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "Agent Skill that turns a YouTube video into complete study notes: an HTML page with learning goals, checked screenshots, diagrams and a verified cheat sheet. Claude Code, Codex, Gemini CLI and more.",
+  "created": "2026-10-29",
+  "pushed": "2026-11-08",
+  "topics": [
+   "agent-skills",
+   "ai-agents",
+   "claude-code",
+   "claude-skills",
+   "codex",
+   "ffmpeg",
+   "kaggle",
+   "note-taking",
+   "ocr",
+   "study-notes",
+   "tesseract",
+   "video-to-notes"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "Erlemar/cayley-puzzles": {
+  "queries": [
+   "topic:claude-skills topic:kaggle"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "Neural distance heuristics + GPU/TPU beam search for the CayleyPy IHES Picture Cube and Megaminx puzzles",
+  "created": "2026-06-30",
+  "pushed": "2026-07-05",
+  "topics": [
+   "agent-skills",
+   "cayley",
+   "cayley-graphs",
+   "claude-code",
+   "claude-skills",
+   "graphs",
+   "kaggle",
+   "puzzles",
+   "python"
+  ],
+  "lang": "Python",
+  "archived": false
+ },
+ "hoobnn/hoobnn-skills": {
+  "queries": [
+   "topic:claude-skills topic:kaggle"
+  ],
+  "stars": 0,
+  "forks": 0,
+  "desc": "Claude Code / Codex / opencode \u901a\u7528 Agent Skills \u4e0e\u63d2\u4ef6\u5e02\u573a\uff1aGit \u63d0\u4ea4 / worktree\u3001\u6570\u636e\u7ade\u8d5b\uff08Kaggle\uff09\u3001\u6570\u5b66\u5efa\u6a21\uff08\u56fd\u8d5b / \u7f8e\u8d5b\uff09\u3001\u8de8 agent \u8c03\u7528 \u00b7 Agent Skills for coding agents: git, competitions, math modeling",
+  "created": "2026-06-02",
+  "pushed": "2026-11-16",
+  "topics": [
+   "agent-relay",
+   "agent-skills",
+   "ai-agents",
+   "claude-code",
+   "claude-code-plugin",
+   "claude-skills",
+   "codex",
+   "commitlint",
+   "conventional-commits",
+   "cumcm",
+   "data-science-competition",
+   "git-workflow"
+  ],
+  "lang": "Python",
+  "archived": false
+ }
+}
