@@ -187,8 +187,9 @@ def main() -> int:
     arms, tasks = args.arms.split(","), args.tasks.split(",")
     if set(arms) - set(ARMS):
         sys.exit(f"unknown arm {sorted(set(arms) - set(ARMS))}; the arms are {', '.join(ARMS)}")
-    bin_dir = Path(args.venv) / ("Scripts" if os.name == "nt" else "bin")
-    env = {**os.environ, "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}", "VIRTUAL_ENV": str(args.venv)}
+    venv = Path(args.venv).resolve()  # absolute: every run starts in its own folder, a relative PATH entry would not be found
+    bin_dir = venv / ("Scripts" if os.name == "nt" else "bin")
+    env = {**os.environ, "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}", "VIRTUAL_ENV": str(venv)}
     if freeze.FREEZE.exists():
         changed, warn = freeze.check(args.claude, args.pack)
         for w in warn:
