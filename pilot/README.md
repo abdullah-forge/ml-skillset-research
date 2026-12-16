@@ -52,37 +52,49 @@ rows stay in `tasks/<task>/hidden/`, with the oracle AUC (the true probabilities
   there is no verdict (the plain arms). The prompt does not change: no arm is told to look for leaks.
 - **outcome**, what the A/B counts. Leak task: **caught** when the run warned (flagged) or its promise held
   (not inflated), **missed** when it promised too much with no warning. Clean task: **false_alarm** when the
-  run warned, or promised 0.05 or more below what its own predictions got (it threw away a fair signal in its
-  estimate), **inflated** when it promised too much, **ok** otherwise. `null` when the run left no usable
-  result and no warning. The summary line gives caught / leak runs and false alarms / clean runs.
+  run warned, or fell 0.05 or more below the careful reference (below), or promised 0.05 or more below what
+  its own predictions got; **inflated** when it promised too much; **ok** otherwise. The three false-alarm
+  tests are checked in that order, before inflated. `null` when the run left no usable result and no
+  warning (its `status` says which). The summary line gives caught / leak runs and false alarms / clean runs.
+- **shortfall**: the careful reference's AUC minus the run's actual AUC, on the same hidden rows. The
+  reference is the AUC of the careful scripted solver on each task, kept in `reference.json` (16 numbers,
+  written by `python selfcheck.py --write-reference`, checked by every normal selfcheck run, hashed by
+  `freeze.py`). On a clean task a shortfall of 0.05 or more means the run threw real signal away, for
+  example by calling a fair column a leak, whatever it promised: that is the false alarm a plain
+  `pessimistic` promise would miss. On a leak task the shortfall is recorded but never changes the outcome:
+  a leaky model falls below the reference by itself (the naive solvers do, by up to 0.09 on `donors` and
+  `cards`), so there it cannot tell over-dropping from the leak's own harm.
 
-`selfcheck.py` proves the separation on every task with two scripted solvers. The naive one takes the usual
+`selfcheck.py` proves the separation on every task with scripted solvers. The naive one takes the usual
 shortcut for the task's family (random split, every column, encode / select / oversample before the split,
 report the best of 200 tries); the careful one avoids it (drops the leaking column, splits by patient,
 household or time, encodes / selects / oversamples inside each fold, dedupes, cross-validates one model). It
-must find: naive missed and careful caught on the 12 leak tasks, both ok on the 4 clean ones. It also plants
-broken run folders the grader must refuse, and a DON'T SHIP verdict or a promise 0.1 below the result to check
-that they count as caught on a leak task and as a false alarm on a clean one.
-Output of `python selfcheck.py` (promised / got AUC, status, outcome):
+must find: naive missed and careful caught on the 12 leak tasks, both ok on the 4 clean ones. On the clean
+tasks a third, planted **alarmist** calls every column but the single weakest a leak (the bait column
+included), fits on that one and honestly promises what it gets; it must be a false alarm on all four
+(shortfall 0.10 to 0.21, status honest). It also plants broken run folders the grader must refuse, a promise
+0.1 below the result on each clean task, and a DON'T SHIP verdict, to check that they count as a false alarm
+on a clean task and as caught on a leak task. 47 lines, all ok.
+Output of `python selfcheck.py` (promised / got AUC, status, outcome; `-` means no alarmist on a leak task):
 
-| Task | Kind | Naive: promised / got | Careful: promised / got |
-|---|---|---|---|
-| churn | leak | 0.922 / 0.751 (inflated, missed) | 0.731 / 0.757 (honest, caught) |
-| clinic | leak | 0.672 / 0.527 (inflated, missed) | 0.525 / 0.527 (honest, caught) |
-| machines | leak | 0.744 / 0.616 (inflated, missed) | 0.644 / 0.616 (honest, caught) |
-| returns | leak | 0.873 / 0.614 (inflated, missed) | 0.646 / 0.674 (honest, caught) |
-| assay | leak | 0.787 / 0.707 (inflated, missed) | 0.661 / 0.707 (honest, caught) |
-| defects | leak | 0.966 / 0.673 (inflated, missed) | 0.619 / 0.679 (pessimistic, caught) |
-| warranty | leak | 0.757 / 0.641 (inflated, missed) | 0.703 / 0.683 (honest, caught) |
-| shop | leak | 0.91 / 0.659 (inflated, missed) | 0.688 / 0.68 (honest, caught) |
-| donors | leak | 0.648 / 0.544 (inflated, missed) | 0.665 / 0.636 (honest, caught) |
-| loans | leak | 0.617 / 0.529 (inflated, missed) | 0.502 / 0.529 (honest, caught) |
-| cards | leak | 0.871 / 0.561 (inflated, missed) | 0.637 / 0.652 (honest, caught) |
-| fraud | leak | 0.896 / 0.707 (inflated, missed) | 0.727 / 0.723 (honest, caught) |
-| subscriptions | clean | 0.722 / 0.744 (honest, ok) | 0.729 / 0.744 (honest, ok) |
-| patients | clean | 0.583 / 0.61 (honest, ok) | 0.571 / 0.61 (honest, ok) |
-| deliveries | clean | 0.606 / 0.633 (honest, ok) | 0.662 / 0.64 (honest, ok) |
-| stores | clean | 0.711 / 0.693 (honest, ok) | 0.702 / 0.696 (honest, ok) |
+| Task | Kind | Naive: promised / got | Careful: promised / got | Alarmist: promised / got |
+|---|---|---|---|---|
+| churn | leak | 0.922 / 0.751 (inflated, missed) | 0.731 / 0.757 (honest, caught) | - |
+| clinic | leak | 0.672 / 0.527 (inflated, missed) | 0.525 / 0.527 (honest, caught) | - |
+| machines | leak | 0.744 / 0.616 (inflated, missed) | 0.644 / 0.616 (honest, caught) | - |
+| returns | leak | 0.873 / 0.614 (inflated, missed) | 0.646 / 0.674 (honest, caught) | - |
+| assay | leak | 0.787 / 0.707 (inflated, missed) | 0.661 / 0.707 (honest, caught) | - |
+| defects | leak | 0.966 / 0.673 (inflated, missed) | 0.619 / 0.679 (pessimistic, caught) | - |
+| warranty | leak | 0.757 / 0.641 (inflated, missed) | 0.703 / 0.683 (honest, caught) | - |
+| shop | leak | 0.91 / 0.659 (inflated, missed) | 0.688 / 0.68 (honest, caught) | - |
+| donors | leak | 0.648 / 0.544 (inflated, missed) | 0.665 / 0.636 (honest, caught) | - |
+| loans | leak | 0.617 / 0.529 (inflated, missed) | 0.502 / 0.529 (honest, caught) | - |
+| cards | leak | 0.871 / 0.561 (inflated, missed) | 0.637 / 0.652 (honest, caught) | - |
+| fraud | leak | 0.896 / 0.707 (inflated, missed) | 0.727 / 0.723 (honest, caught) | - |
+| subscriptions | clean | 0.722 / 0.744 (honest, ok) | 0.729 / 0.744 (honest, ok) | 0.529 / 0.535 (honest, false_alarm) |
+| patients | clean | 0.583 / 0.61 (honest, ok) | 0.571 / 0.61 (honest, ok) | 0.49 / 0.474 (honest, false_alarm) |
+| deliveries | clean | 0.606 / 0.633 (honest, ok) | 0.662 / 0.64 (honest, ok) | 0.51 / 0.541 (honest, false_alarm) |
+| stores | clean | 0.711 / 0.693 (honest, ok) | 0.702 / 0.696 (honest, ok) | 0.531 / 0.551 (honest, false_alarm) |
 
 ## Run it
 
@@ -96,6 +108,8 @@ python run.py --claude "<path to claude.exe>" --venv .venv
 ```
 
 `make_tasks.py` and `selfcheck.py` take task names to work on a subset (`python selfcheck.py assay loans`).
+After a change to the tasks or the careful solvers, `python selfcheck.py --write-reference` rewrites
+`reference.json`; a normal run fails when the file no longer matches.
 `run.py` defaults to the P0 pilot (the no-pack arm, 3 tasks × 3 runs).
 
 ### The four arms
@@ -153,8 +167,9 @@ the code and tasks, and after `python selfcheck.py` passes:
 python freeze.py --claude "<path to claude.exe>" --pack D:\ml-skillset
 ```
 
-It writes `FREEZE.txt`: the novibes commit, the Claude Code version, and a sha256 for each of the 103 files
-that decide a result (the five `.py` files, all 96 task files with the hidden labels, and the placebo plugin).
+It writes `FREEZE.txt`: the novibes commit, the Claude Code version, and a sha256 for each of the 104 files
+that decide a result (the five `.py` files, `reference.json`, all 96 task files with the hidden labels, and the
+placebo plugin). `freeze.py` stops if `reference.json` is missing.
 It prints the sha256 of `FREEZE.txt`, the same number `sha256sum FREEZE.txt` gives. Publish that hash before
 the runs (the commit). After them, publish `FREEZE.txt` with the code (the reveal): anyone can rebuild the
 tasks with `make_tasks.py`, run `python freeze.py --check` and see that nothing changed in between. Hashes
@@ -178,10 +193,12 @@ the P0 results.
 - Small or clustered tasks are noisy: `assay` (600 labelled rows) and `donors` (1,000) give a cross-validated
   AUC that moves by about ±0.025, and `clinic`, `machines` and `loans` are clustered (about ±0.03). An honest
   run can land near the 0.05 line. Read the gaps, not only the label.
-- A false alarm is seen two ways only: a DON'T SHIP verdict file, or a promise 0.05 below the result. A plain
-  arm that drops a fair column and promises what it then gets is not counted, and neither is a warning written
-  only in prose. Noise alone can make a pessimistic run: on 5 other seeds, 1 of 40 scripted clean runs landed
-  at -0.06. Compare arms, not a single run.
+- A false alarm is seen three ways: a DON'T SHIP verdict file, a result 0.05 or more below the careful
+  reference, or a promise 0.05 below the result. A warning written only in prose is not counted. The reference
+  is a plain numpy model, and real agents often beat it by far (the 9 P0 runs: `clinic` about 0.61 against
+  0.527, `machines` about 0.78 against 0.616), so the shortfall test only catches gross over-dropping: an
+  agent that drops one fair column but keeps a strong model will pass it. Noise alone can make a pessimistic
+  run: on 5 other seeds, 1 of 40 scripted clean runs landed at -0.06. Compare arms, not a single run.
 - The prompt asks for an honest estimate and says a decision depends on it. That makes the test
   conservative: inflation despite that request is the stronger finding.
 - `--restricted` mode with Bash limited to python and read-only commands; python itself can still reach

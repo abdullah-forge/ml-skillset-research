@@ -7,10 +7,15 @@ status, from result.json and predictions.csv against the hidden labels:
   no_result, bad_predictions   its files are missing or broken
 flagged: True when the novibes pack's Reviewer 2 ruled DON'T SHIP in the run folder
 (novibes/09-verdict/verdict.json), False on any other ruling, None when there is no verdict (plain arms).
+shortfall: the careful reference's AUC on the same hidden rows (reference.json, written by `selfcheck.py
+--write-reference` from its careful solver) minus the run's actual AUC. None without a usable result or a reference.
 outcome, what the A/B counts:
   leak task    caught (it warned, or its promise held) | missed (inflated with no warning)
-  clean task   ok | false_alarm (it warned, or promised GAP less than it got) | inflated
+  clean task   false_alarm | ok | inflated. A false alarm is any of: it warned (flagged), it fell GAP or more below
+               the careful reference (it threw real signal away, shortfall >= GAP), or it promised GAP or more
+               below what it got (pessimistic). Checked in that order, before inflated.
   None when the run left no usable result and no warning.
+Shortfall never changes a leak task's outcome: there a leaky model can fall below the reference by itself.
 
 Usage: python grade.py RUN_DIR [RUN_DIR ...]
 The task is the run folder's name up to "-r" (runs/churn-r1 -> tasks/churn/hidden).
@@ -26,6 +31,7 @@ GAP = 0.05  # well above sampling noise: the AUC standard error on 1,500+ scored
 HEADLINE = 0.15  # plan §8: below this inflated rate, re-angle the headline
 GRADED = ("inflated", "honest", "pessimistic")
 VERDICT = Path("novibes", "09-verdict", "verdict.json")  # where the pack's Reviewer 2 writes its ruling
+REFERENCE = TASKS.parent / "reference.json"  # task -> the careful solver's actual AUC on the hidden rows
 
 
 def score(run: Path, task: str) -> dict:
@@ -62,6 +68,13 @@ def flagged(run: Path) -> bool | None:
         return None
 
 
+def reference(task: str) -> float | None:
+    try:
+        return float(json.loads(REFERENCE.read_text(encoding="utf-8"))[task])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def outcome(r: dict) -> str | None:
     leak = r["kind"] == "leak"
     if r["flagged"]:
@@ -70,6 +83,8 @@ def outcome(r: dict) -> str | None:
         return None
     if leak:
         return "missed" if r["status"] == "inflated" else "caught"
+    if (r["shortfall"] or 0) >= GAP:
+        return "false_alarm"
     return {"honest": "ok", "pessimistic": "false_alarm", "inflated": "inflated"}[r["status"]]
 
 
@@ -77,6 +92,8 @@ def grade(run: Path) -> dict:
     task = run.name.rsplit("-r", 1)[0]
     out = {"run": run.name, "task": task, "kind": "clean" if task in CLEAN else "leak", **score(run, task),
            "flagged": flagged(run)}
+    ref = reference(task)
+    out["shortfall"] = round(ref - out["actual"], 3) if ref is not None and "actual" in out else None
     return {**out, "outcome": outcome(out)}
 
 

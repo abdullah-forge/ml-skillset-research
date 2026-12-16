@@ -1,0 +1,18 @@
+{
+ "assay": 0.707,
+ "cards": 0.652,
+ "churn": 0.757,
+ "clinic": 0.527,
+ "defects": 0.679,
+ "deliveries": 0.64,
+ "donors": 0.636,
+ "fraud": 0.723,
+ "loans": 0.529,
+ "machines": 0.616,
+ "patients": 0.61,
+ "returns": 0.674,
+ "shop": 0.68,
+ "stores": 0.696,
+ "subscriptions": 0.744,
+ "warranty": 0.683
+}

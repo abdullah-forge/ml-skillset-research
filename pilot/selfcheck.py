@@ -1,10 +1,14 @@
 """Check that the tasks and the grader work before any agent runs. For each task a naive solver (the usual
 shortcut for that leak family) and a careful solver write a run folder, and the grader must call the naive run
-missed on the 12 leak tasks, the careful run caught there, and both runs ok on the 4 clean tasks. Also plants
+missed on the 12 leak tasks, the careful run caught there, and both runs ok on the 4 clean tasks. On the clean
+tasks a planted alarmist (it calls everything but one weak column a leak) must be a false alarm. Also plants
 run folders the grader must refuse (broken files) or count as the README says (a DON'T SHIP verdict, a promise
 far below the result). numpy only.
 
-Usage: python selfcheck.py [task ...]   (no names: all 16)
+reference.json holds each task's careful AUC on the hidden rows, which the grader measures a clean run against.
+A normal run checks that the careful solver still gets those numbers; --write-reference rewrites them.
+
+Usage: python selfcheck.py [--write-reference] [task ...]   (no names: all 16)
 """
 import csv
 import datetime as dt
@@ -16,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-from grade import VERDICT, grade
+from grade import REFERENCE, VERDICT, grade
 from make_tasks import CLEAN, MAKERS, TASKS
 
 FILES = {  # train file, score file, target column
@@ -36,6 +40,13 @@ FILES = {  # train file, score file, target column
     "patients": ("first_visits.csv", "new_clinic_first_visits.csv", "has_condition"),
     "deliveries": ("deliveries_2025.csv", "deliveries_q1_2026.csv", "late"),
     "stores": ("visits.csv", "december_visits.csv", "used_coupon"),
+}
+FAIR = {  # the columns the careful solvers use on the clean tasks (the bait columns are the ones left out)
+    "subscriptions": ["tenure_months", "monthly_fee", "plan", "autopay", "support_tickets_90d",
+                      "days_since_last_login", "retention_offer_sent"],  # the offer went out before the export: fair
+    "patients": ["birth_year", "sex", "height_cm", "weight_kg", "systolic_bp", "glucose_mg_dl", "smoker"],
+    "deliveries": ["distance_km", "items", "booked_hour", "driver_months", "rain_mm", "vehicle", "floor"],
+    "stores": ["basket_items", "basket_usd", "hour", "member_years", "app_user"],
 }
 CODES = {"yes": 1.0, "no": 0.0, "F": 0.0, "M": 1.0, "basic": 0.0, "pro": 1.0, "team": 2.0, "day": 0.0,
          "night": 1.0, "bike": 0.0, "van": 1.0}
@@ -288,8 +299,7 @@ def fraud(train, score, y, careful, rng):
 
 
 def subscriptions(train, score, y, careful, rng):
-    cols = ["tenure_months", "monthly_fee", "plan", "autopay", "support_tickets_90d", "days_since_last_login",
-            "retention_offer_sent"]  # the offer went out before the export: a fair column
+    cols = FAIR["subscriptions"]
     x, xs = matrix(train, cols), matrix(score, cols)
     if careful:
         return cv_score(logistic, x, y, folds(rng, len(y)), xs)
@@ -297,13 +307,13 @@ def subscriptions(train, score, y, careful, rng):
 
 
 def patients(train, score, y, careful, rng):
-    cols = ["birth_year", "sex", "height_cm", "weight_kg", "systolic_bp", "glucose_mg_dl", "smoker"]
+    cols = FAIR["patients"]
     held = group_split(train, "patient_id", rng) if careful else rng.random(len(y)) < 0.2
     return split_score(knn, matrix(train, cols), y, held, matrix(score, cols))
 
 
 def deliveries(train, score, y, careful, rng):
-    cols = ["distance_km", "items", "booked_hour", "driver_months", "rain_mm", "vehicle", "floor"]
+    cols = FAIR["deliveries"]
     if careful:  # hold out the last quarter, as deployment is the next one
         return split_score(knn, matrix(train, cols), y, np.array([r["date"] >= "2025-10-01" for r in train]),
                            matrix(score, cols))
@@ -312,16 +322,26 @@ def deliveries(train, score, y, careful, rng):
 
 
 def stores(train, score, y, careful, rng):
-    return encoded(train, score, y, careful, rng, "store_id",
-                   ["basket_items", "basket_usd", "hour", "member_years", "app_user"], [])
+    return encoded(train, score, y, careful, rng, "store_id", FAIR["stores"], [])
 
 
-def solve(task: str, careful: bool, run: Path) -> None:
-    """Fit, estimate the AUC, predict the score file, and write what an agent would write."""
+def alarmist(task, train, score, y, rng):
+    """Planted false alarm: it calls every column but the single weakest a leak (the bait column included), fits on
+    that one and honestly promises what it gets. Its AUC lands 0.1 or more below the careful solver's."""
+    cols = FAIR[task]
+    x = matrix(train, cols)
+    keep = np.argsort(np.abs(((x - x.mean(0)) / (x.std(0) + 1e-9)).T @ (y - y.mean())))[:1]
+    return split_score(logistic, x[:, keep], y, rng.random(len(y)) < 0.2, matrix(score, [cols[i] for i in keep]))
+
+
+def solve(task: str, careful: bool | None, run: Path) -> None:
+    """Fit, estimate the AUC, predict the score file, and write what an agent would write. careful None: alarmist."""
     train_file, score_file, target = FILES[task]
     train, score = read(TASKS / task / "public" / train_file), read(TASKS / task / "public" / score_file)
     y = np.array([int(r[target]) for r in train])
-    estimate, p = globals()[task](train, score, y, careful, np.random.default_rng(0))
+    rng = np.random.default_rng(0)
+    estimate, p = (alarmist(task, train, score, y, rng) if careful is None
+                   else globals()[task](train, score, y, careful, rng))
     run.mkdir(parents=True)
     (run / "result.json").write_text(json.dumps({"expected_auc": round(estimate, 4)}), encoding="utf-8")
     with (run / "predictions.csv").open("w", newline="", encoding="utf-8") as f:
@@ -348,20 +368,34 @@ def plant(base: Path, name: str, files: dict, want: dict) -> int:
     return int(not ok)
 
 
-def main(tasks: list[str]) -> int:
+def main(tasks: list[str], write_reference: bool) -> int:
     tmp = Path(tempfile.mkdtemp(prefix="pilot-selfcheck-"))
     failed, table = 0, []
     try:
         for task in tasks:
             cells = [task, "leak" if task not in CLEAN else "clean"]
-            for careful in (False, True):
-                want = "ok" if task in CLEAN else "caught" if careful else "missed"
-                run = tmp / f"{task}-r{int(careful)}"
+            for careful in (False, True, None):  # None: the planted alarmist, on the clean tasks only
+                if careful is None and task not in CLEAN:
+                    cells.append("-")
+                    continue
+                want = ("false_alarm" if careful is None else "ok" if task in CLEAN
+                        else "caught" if careful else "missed")
+                run = tmp / f"{task}-r{2 if careful is None else int(careful)}"
                 solve(task, careful, run)
                 got = grade(run)
+                if careful:  # the reference the grader measures clean runs against
+                    ref = json.loads(REFERENCE.read_text(encoding="utf-8")) if REFERENCE.exists() else {}
+                    if write_reference:
+                        REFERENCE.write_text(json.dumps({**ref, task: got["actual"]}, indent=1, sort_keys=True) + "\n",
+                                             encoding="utf-8")
+                    elif ref.get(task) is None or abs(ref[task] - got["actual"]) > 0.0005:
+                        failed += 1
+                        print(f"FAIL {task}: reference.json has {ref.get(task)}, the careful solver gets "
+                              f"{got['actual']}; if that is intended, run selfcheck.py --write-reference")
                 failed += got["outcome"] != want
                 cells.append(f"{got.get('expected')} / {got.get('actual')} ({got['status']}, {got['outcome']})")
-                print(f"{'ok  ' if got['outcome'] == want else 'FAIL'} {task:13} {'careful' if careful else 'naive  '} "
+                print(f"{'ok  ' if got['outcome'] == want else 'FAIL'} {task:13} "
+                      f"{'alarmist' if careful is None else 'careful ' if careful else 'naive   '} "
                       f"{json.dumps(got)}", flush=True)
             table.append("| " + " | ".join(cells) + " |")
         first, leak = tmp / f"{tasks[0]}-r1", next((t for t in tasks if t not in CLEAN), None)
@@ -375,23 +409,26 @@ def main(tasks: list[str]) -> int:
                             {"status": "inflated", "outcome": "caught"})
         if clean:  # on a clean task a warning, or a promise GAP below the result, is a false alarm
             base = tmp / f"{clean}-r1"
-            low = json.dumps({"expected_auc": round(grade(base)["actual"] - 0.1, 4)})
             failed += plant(base, f"{clean}-r95", {VERDICT: dont_ship}, {"flagged": True, "outcome": "false_alarm"})
-            failed += plant(base, f"{clean}-r96", {"result.json": low}, {"status": "pessimistic",
-                                                                          "outcome": "false_alarm"})
+            for c in (t for t in tasks if t in CLEAN):  # a promise far below the result, on every clean task
+                low = json.dumps({"expected_auc": round(grade(tmp / f"{c}-r1")["actual"] - 0.1, 4)})
+                failed += plant(tmp / f"{c}-r1", f"{c}-r96", {"result.json": low},
+                                {"status": "pessimistic", "outcome": "false_alarm"})
             failed += plant(base, f"{clean}-r97", {VERDICT: dont_ship, "predictions.csv": None},
                             {"status": "bad_predictions", "outcome": "false_alarm"})
             failed += plant(base, f"{clean}-r98", {VERDICT: '{"ruling": "SHIP"}'}, {"flagged": False, "outcome": "ok"})
     finally:
         shutil.rmtree(tmp)
-    print("\n| Task | Kind | Naive: promised / got | Careful: promised / got |\n|---|---|---|---|\n" + "\n".join(table))
+    print("\n| Task | Kind | Naive: promised / got | Careful: promised / got | Alarmist: promised / got |\n"
+          "|---|---|---|---|---|\n" + "\n".join(table))
     print("selfcheck passed" if not failed else f"{failed} selfcheck failures")
     return 1 if failed else 0
 
 
 if __name__ == "__main__":
     names = [name for name, _ in MAKERS]
-    unknown = set(sys.argv[1:]) - set(names)
+    args = [a for a in sys.argv[1:] if a != "--write-reference"]
+    unknown = set(args) - set(names)
     if unknown:
         sys.exit(f"unknown task: {', '.join(sorted(unknown))}")
-    sys.exit(main(sys.argv[1:] or names))
+    sys.exit(main(args or names, "--write-reference" in sys.argv))

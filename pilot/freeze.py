@@ -2,7 +2,8 @@
 
 `python freeze.py --claude PATH_TO_CLAUDE --pack PATH_TO_NOVIBES_CLONE` writes FREEZE.txt: the novibes commit,
 the Claude Code version, and a sha256 for every file that decides a result: the pilot's code, every task file
-(the hidden labels included) and the placebo plugin. It prints the sha256 of FREEZE.txt. Publish that hash
+(the hidden labels included), reference.json (the careful AUCs the grader measures clean runs against) and the
+placebo plugin. It prints the sha256 of FREEZE.txt. Publish that hash
 before the full runs (the commit); after them, publish FREEZE.txt with the code and the tasks (the reveal), so
 anyone can check that nothing changed in between. Hashes count every line ending as LF, so a Windows and a
 Linux checkout, or a rebuild of the tasks with make_tasks.py, give the same numbers.
@@ -26,8 +27,11 @@ def sha(data: bytes) -> str:
 
 
 def files() -> dict[str, str]:
-    """sha256 by path for the pilot's code, every task file and the placebo plugin."""
-    found = [*HERE.glob("*.py"), *(HERE / "tasks").rglob("*"), *(HERE / "placebo").rglob("*")]
+    """sha256 by path for the pilot's code, reference.json, every task file and the placebo plugin."""
+    if not (HERE / "reference.json").exists():
+        sys.exit("reference.json is missing: the grader needs it; run selfcheck.py --write-reference")
+    found = [*HERE.glob("*.py"), HERE / "reference.json", *(HERE / "tasks").rglob("*"),
+             *(HERE / "placebo").rglob("*")]
     return {p.relative_to(HERE).as_posix(): sha(p.read_bytes()) for p in sorted(found) if p.is_file()}
 
 
