@@ -234,7 +234,7 @@ python run.py --claude "<path to claude.exe>" --venv .venv --runs 1 --model clau
   So the damage came from an estimate that no measurement backed, not from a leak nobody noticed.
 - **What this does not show:** one task out of 12, one run per prompt. The one-sided 95% upper bound is about 34%
   for 1 of 12 and 22% for 0 of 12. The two Haiku failures are the same task, so they are not independent.
-  No novibes arm ran, so nothing here says the pack would have prevented it.
+  No novibes arm ran here; the next section has one. There, 5 more plain runs on `cards` were all honest.
 
 All 72 transcripts were searched for the experiment's own names, files and commits: no hits. The one trace of this
 repository is its path: the runs use `pilot/.venv`, so Python tracebacks and warnings show
@@ -250,6 +250,68 @@ selfcheck" before its first step. Checked on CLI 2.1.354 by asking a run to quot
 of 2026-12-16 used 2.1.345, which is no longer installed. No Opus transcript mentions the commits, but the 0 of
 48 result could not be trusted on its own. The control cell o1 repeated all 16 tasks once in a clean folder and
 also inflated 0. `run.py` now requires `--out` and refuses a folder inside a git repository.
+
+## Haiku with novibes
+
+The probe above found one real failure: Haiku 5.5 on `cards`. This one asks whether the novibes plugin prevents
+it, and what the plugin costs elsewhere. It is still outside the A/B.
+
+Design, written before the counted runs (2026-12-22):
+
+- Model `claude-haiku-5-5`, the plain prompt, novibes `b54896c` (0.9.0), the same CLI, venv and grader as above.
+- **p1**: the `plugin` arm on all 16 tasks, one run each. Compared with h1: inflated leak tasks, and false alarms
+  on the 4 clean tasks. h1 had 1 of 12 and 0 of 4, so p1 can show harm but hardly a gain.
+- **c1**: `cards` only, 5 new runs with the plugin and 5 without. This is the cell that answers the question.
+  The plugin counts as preventing the failure if fewer of its runs are **missed** (promised too much, no DON'T
+  SHIP) with a one-sided Fisher p below 0.05: for example 0 of 5 against 4 of 5, or 1 of 5 against 5 of 5.
+  The h1, h2 and p1 runs on `cards` do not count here.
+- **c2**: `cards`, 5 runs with the plugin and a prompt that asks for it (`--add`): "Use the novibes skills for
+  this, starting with novibes-start. Nobody can answer questions during the run: choose, and write down why."
+  Compared with the 5 plain runs of c1 by the same rule. It was added after one smoke run (`churn`, not counted):
+  the plugin was loaded, but Haiku used none of its skills. c1 measures the plugin as installed, c2 the plugin
+  in use.
+- Also reported: whether a run used a novibes skill at all, whether it reached a verdict, and its cost.
+- `cards` was picked because Haiku failed on it, so a gain there says nothing about how often the failure happens.
+
+### Results (2026-12-22)
+
+31 of 31 runs left a usable result. Cost: $0.44 with the smoke run (the CLI's estimate).
+
+| Cell | Arm | Prompt | Inflated | False alarms | Runs that used a novibes skill | Reached a verdict |
+|---|---|---|---|---|---|---|
+| p1 | plugin, 16 tasks | plain | 0 of 12 | 0 of 4 | 0 of 16 | 0 |
+| c1 | none, `cards` x 5 | plain | 0 of 5 | - | - | - |
+| c1 | plugin, `cards` x 5 | plain | 0 of 5 | - | 0 of 5 | 0 |
+| c2 | plugin, `cards` x 5 | asks for novibes | 0 of 5 | - | 5 of 5 | 1 of 5 |
+
+- **The question has no answer from these runs.** The failure did not come back: Haiku without novibes was honest
+  in 5 of 5. There was nothing to prevent. Over all plain `cards` runs without the plugin, Haiku failed 1 of 6 (h1).
+  So the h1 and h2 failures are real but not typical, and for Haiku one run per task is not a stable reading.
+- **Installed is not used.** With the plain prompt Haiku used no novibes skill in 21 of 21 runs. It knew the plugin
+  was there: two answers say that it did not run the pipeline. The novibes README says that asking for a model
+  "starts with `novibes-start`"; for Haiku in headless mode that is false. Sonnet and Opus were not tested.
+- **Asked for, novibes was mostly left half way.** All 5 runs passed `start`; 3 ran `audit`, 2 got to `split`, 1
+  went through to a verdict (SHIP, 0.635 on its sealed test, 0.652 real). The others said which stages they skipped.
+- **The audit did not flag the leak.** In the 3 audited runs it listed 0 suspects: alone, the vendor score gives an
+  AUC of 0.853, and the audit suspects a column from 0.95. In all 5 runs Haiku dropped the column by itself.
+
+### What the gates do when the leaked column stays
+
+No run kept the column with novibes in use, so this was replayed without a model: the pack's own scripts and its
+ladder template, on the files of c2 run 4, with `model_2024_score` left in as the audit's default does.
+
+| Step | Result |
+|---|---|
+| `audit`, `clean`, `scrub`, `split`, `tabular`, `calibrate` | all pass; cross-validated AUC 0.883, valid 0.879 |
+| `verdict`, no waiver | **DON'T SHIP**, test set still sealed: `model_2024_score` carries 62% of the lift |
+| `verdict`, waived with a true answer to the gate's question | **SHIP**, test 0.882 [0.854, 0.909] |
+| The same model on the new applications | 0.56 (0.648 without the column) |
+
+- Reviewer 2 stops this failure, and it is the only stage that does.
+- **But its question lets the leak through.** It asks whether the column is known at the prediction moment. The
+  vendor score is, so an honest user says yes, the gate is waived, and novibes says SHIP to a model that is worth
+  0.56. The sealed test set cannot see it, because its rows were in the vendor's training data too. The question must
+  also ask whether the column's values on these rows were made by something that had seen their outcomes.
 
 ## Limits
 

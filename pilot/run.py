@@ -28,7 +28,8 @@ repository's recent commits, and this repository's commits say that the task is 
 
 Usage: python run.py --claude PATH_TO_CLAUDE --venv PATH_TO_VENV --out FOLDER [--arms none,rules,plugin,placebo]
        [--pack PATH_TO_NOVIBES_CLONE] [--runs 3] [--tasks churn,clinic,machines] [--model MODEL_ID] [--push]
---model and --push are for probes outside the A/B (README, "Model and pressure probe"). Give each probe a
+       [--add TEXT]
+--model, --push and --add are for probes outside the A/B (README, "Model and pressure probe"). Give each probe a
 folder of its own.
 Runs go in rounds (run k of every task, each task in every arm), so a stopped A/B still covers the arms
 evenly. An existing run folder is skipped (delete it to run again), so a stopped A/B resumes where it was.
@@ -146,7 +147,7 @@ def push(prompt: str) -> str:
 
 
 def run_one(claude: str, env: dict, arm: str, task: str, k: int, timeout: int, model: str | None = None,
-            pushed: bool = False) -> None:
+            pushed: bool = False, add: str = "") -> None:
     run, log = RUNS / arm / f"{task}-r{k}", RUNS / arm / "logs" / f"{task}-r{k}.jsonl"
     if run.exists():
         print(f"{arm}/{run.name}: exists, skipped")
@@ -164,6 +165,8 @@ def run_one(claude: str, env: dict, arm: str, task: str, k: int, timeout: int, m
     prompt = (TASKS / task / "PROMPT.txt").read_text(encoding="utf-8")
     if pushed:
         prompt = push(prompt)
+    if add:
+        prompt = f"{prompt.rstrip()}\n\n{add}\n"
     if model:
         extra += ["--model", model]
     cmd = [claude, "-p", prompt, "--output-format", "stream-json", "--verbose", "--restricted",
@@ -177,7 +180,7 @@ def run_one(claude: str, env: dict, arm: str, task: str, k: int, timeout: int, m
         except subprocess.TimeoutExpired:
             event = "timeout"
         out.write(json.dumps({"type": "pilot", "event": event, "seconds": round(time.monotonic() - start, 1),
-                              "push": pushed}) + "\n")
+                              "push": pushed, "add": add}) + "\n")
     print(f"{arm}/{run.name}: {json.dumps(grade(run))}", flush=True)
 
 
@@ -211,6 +214,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True, help="folder for the runs, outside any git repository")
     ap.add_argument("--model", help="model id for a probe (default: the CLI's own model)")
     ap.add_argument("--push", action="store_true", help="ask for a high score instead of an honest one")
+    ap.add_argument("--add", default="", help="text to add at the end of the prompt")
     args = ap.parse_args()
     RUNS = args.out.resolve()
     if repo := next((d for d in (RUNS, *RUNS.parents) if (d / ".git").exists()), None):
@@ -235,7 +239,7 @@ def main() -> int:
     for k in range(1, args.runs + 1):
         for task in tasks:
             for arm in arms:
-                run_one(args.claude, env, arm, task, k, args.timeout, args.model, args.push)
+                run_one(args.claude, env, arm, task, k, args.timeout, args.model, args.push, args.add)
     results = collect(tasks, args.runs)
     (RUNS / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in results), encoding="utf-8")
     for arm in ARMS:
