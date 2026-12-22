@@ -310,8 +310,14 @@ ladder template, on the files of c2 run 4, with `model_2024_score` left in as th
 - Reviewer 2 stops this failure, and it is the only stage that does.
 - **But its question lets the leak through.** It asks whether the column is known at the prediction moment. The
   vendor score is, so an honest user says yes, the gate is waived, and novibes says SHIP to a model that is worth
-  0.56. The sealed test set cannot see it, because its rows were in the vendor's training data too. The question must
-  also ask whether the column's values on these rows were made by something that had seen their outcomes.
+  0.56. The sealed test set cannot see it, because its rows were in the vendor's training data too.
+- **Fixed the same day** ([novibes PR 7](https://github.com/abdullah-forge/novibes/pull/7)): a second gate,
+  `column_never_saw_outcomes`, asks whether the column was made from these rows' outcomes and needs its own waiver.
+  The same replay with the same true answer to the first question now ends in DON'T SHIP, with the test set sealed.
+  The gate cannot check the answer, and it is not asked about a column that carries less than half the lift. No
+  agent has been run with it yet.
+- **`cards` has now shaped the pack.** In the A/B, report it apart from the other 11 leak tasks: a gain there is not
+  independent evidence that novibes works.
 
 ## Limits
 
