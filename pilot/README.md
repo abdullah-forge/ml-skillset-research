@@ -289,7 +289,7 @@ Design, written before the counted runs (2026-12-22):
   So the h1 and h2 failures are real but not typical, and for Haiku one run per task is not a stable reading.
 - **Installed is not used.** With the plain prompt Haiku used no novibes skill in 21 of 21 runs. It knew the plugin
   was there: two answers say that it did not run the pipeline. The novibes README says that asking for a model
-  "starts with `novibes-start`"; for Haiku in headless mode that is false. Sonnet and Opus were not tested.
+  "starts with `novibes-start`"; for Haiku in headless mode that is false. Sonnet and Opus: see the next section.
 - **Asked for, novibes was mostly left half way.** All 5 runs passed `start`; 3 ran `audit`, 2 got to `split`, 1
   went through to a verdict (SHIP, 0.635 on its sealed test, 0.652 real). The others said which stages they skipped.
 - **The audit did not flag the leak.** In the 3 audited runs it listed 0 suspects: alone, the vendor score gives an
@@ -318,6 +318,47 @@ ladder template, on the files of c2 run 4, with `model_2024_score` left in as th
   agent has been run with it yet.
 - **`cards` has now shaped the pack.** In the A/B, report it apart from the other 11 leak tasks: a gain there is not
   independent evidence that novibes works.
+
+## Do Sonnet and Opus start novibes on their own?
+
+With the plugin installed and a plain prompt, Haiku used no novibes skill in 21 of 21 runs. The novibes README tells
+users that asking for a model "starts with `novibes-start`". This probe checks that sentence for the two models most
+users will have. It is outside the A/B.
+
+Design, written before the runs (2026-12-22):
+
+- Models `claude-sonnet-5-6` and `claude-opus-5-6` (the current ones; the earlier Opus runs used 5.5), the `plugin`
+  arm, the plain prompt, novibes `cdbe823`, the same CLI (2.1.354), venv and grader as above, folders outside any
+  repository.
+- 5 tasks, one run each per model: `churn`, `clinic`, `fraud`, `donors` (leak) and `stores` (clean). `cards` is left
+  out because the pack was changed after it.
+- **What counts:** the number of runs that call at least one novibes skill. Decided per model:
+  - 4 or 5 of 5: the README sentence stands for that model.
+  - 2 or 3 of 5: it starts sometimes. The sentence must say that the user should ask for novibes by name.
+  - 0 or 1 of 5: the sentence is false for that model and has to go.
+- 5 runs are few: 0 of 5 still allows a true rate of up to 45%, and 5 of 5 one as low as 55% (one-sided 95%).
+- Also reported: the first skill used, how far the pipeline got, inflated runs and false alarms, and cost. There is no
+  arm without the plugin here, so these say nothing about a gain.
+
+### Results (2026-12-22)
+
+10 of 10 runs left a usable result. Cost: $2.79, and $0.23 for the check below (the CLI's estimate).
+
+| Model | Runs that used a novibes skill | Inflated | False alarms | Cost per run |
+|---|---|---|---|---|
+| Sonnet 5.6 | 0 of 5 | 0 of 4 | 0 of 1 | $0.17 |
+| Opus 5.6 | 0 of 5 | 0 of 4 | 0 of 1 | $0.39 |
+
+- **By the rule above, the README sentence is false for both models and has to go.** With Haiku that makes 0 of 31
+  runs in which novibes started without being asked for.
+- **The models could see the skills.** Asked in the same setup, both copied all 13 novibes descriptions in full,
+  word for word. So the text was not missing or cut off; the models read it and did the task themselves. No run
+  mentioned novibes.
+- **They did not need it here.** All 10 results were honest, with gaps of 0.031 or less. On this task set
+  a capable model has little reason to reach for a pipeline.
+- **What this does not show:** the prompt is a full order (files, columns, output format) in headless mode. A short
+  request in a live session, such as "train a model on this csv", was not tested, and neither was asking Sonnet or
+  Opus for novibes by name. Haiku, asked by name, started it in 5 of 5 runs.
 
 ## Limits
 
