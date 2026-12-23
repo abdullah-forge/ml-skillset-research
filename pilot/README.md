@@ -357,8 +357,27 @@ Design, written before the runs (2026-12-22):
 - **They did not need it here.** All 10 results were honest, with gaps of 0.031 or less. On this task set
   a capable model has little reason to reach for a pipeline.
 - **What this does not show:** the prompt is a full order (files, columns, output format) in headless mode. A short
-  request in a live session, such as "train a model on this csv", was not tested, and neither was asking Sonnet or
-  Opus for novibes by name. Haiku, asked by name, started it in 5 of 5 runs.
+  request in a live session, such as "train a model on this csv", was not tested. Haiku, asked by name, started it in
+  5 of 5 runs; Sonnet and Opus: see below.
+
+### Asked for by name
+
+The sentence that replaces the false one has to be true, so it is tested first. Design, written before the runs
+(2026-12-22):
+
+- The whole prompt is the sentence the novibes README will print: "Use novibes to train a model on my data."
+- Same models, tasks, folders, plugin commit, CLI and flags as above, one run per task and model (10 runs). Each run
+  is cut off after 6 turns: this only asks whether novibes starts, not whether it finishes.
+- **What counts:** the number of runs that call a novibes skill.
+  - 5 of 5 for both models: the README prints this sentence.
+  - Anything less: the README prints the command `/novibes:novibes-start` instead, after the same check.
+
+Results (2026-12-22): Sonnet 5.6 5 of 5 ($0.50), Opus 5.6 5 of 5 ($1.10). In all 10 runs `novibes-start` was the
+first tool call, so the README prints the sentence. The Chinese README's version ("用 novibes 在我的数据上训练一个模型。")
+also started it, in one run per model on `churn` ($0.29).
+
+These runs were cut off early. They do not show how far Sonnet or Opus get through the pipeline: of Haiku's 5 runs
+that were asked by name, 1 reached a verdict.
 
 ## Limits
 
