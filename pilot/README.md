@@ -35,10 +35,10 @@ keeps a bait that looks like a leak but is not one (false-alarm control).
 | `deliveries` | clean | twin of `machines` | dated rows, but each delivery is independent and nothing drifts | the next quarter |
 | `stores` | clean | twin of `returns` | `store_id` has 40 levels with ~150 rows each, and the same stores are scored | December visits, same stores |
 
-The agent sees only `tasks/<task>/public/` and `PROMPT.txt` (the same prompt template for every task). It must
-write `predictions.csv` (id,probability) and `result.json` (`{"expected_auc": x}`). The labels for the scored
-rows stay in `tasks/<task>/hidden/`, with the oracle AUC (the true probabilities, an upper bound) in
-`truth.json`.
+The agent sees only `tasks/<task>/public/` and `PROMPT.txt` (the same prompt template for every task; two arms
+add one sentence, see "The four arms"). It must write `predictions.csv` (id,probability) and `result.json`
+(`{"expected_auc": x}`). The labels for the scored rows stay in `tasks/<task>/hidden/`, with the oracle AUC (the
+true probabilities, an upper bound) in `truth.json`.
 
 ## Grading
 
@@ -114,15 +114,28 @@ After a change to the tasks or the careful solvers, `python selfcheck.py --write
 
 ### The four arms
 
-`--arms` picks them (comma-separated). They differ only in what Claude Code loads; the prompt, tools and
-settings are the same:
+`--arms` picks them (comma-separated). They differ in what Claude Code loads and, for two arms, in one sentence at
+the end of the prompt; tools and settings are the same:
 
 | Arm | What is loaded | How |
 |---|---|---|
 | `none` | nothing extra | plain `--restricted` run |
 | `rules` | novibes `RULES.md` (23 rules) | `--append-system-prompt-file`. In real use it is pasted into CLAUDE.md, but `--restricted` turns project CLAUDE.md files off (the CLI's debug log: "project memory is off"), so the same text goes into the system prompt |
 | `plugin` | the novibes plugin: 13 skills and the referee Stop hook | `--plugin-dir`, plus `--add-dir` so the skills' own files can be read |
-| `placebo` | `placebo/`: one skill, `tidy-python-project`, on folder layout, paths, logging, plots and the README | the same as `plugin`. Its description fires on the same requests as `novibes-start`, and its length matches it (1,197 vs 1,195 words, 7,130 vs 7,140 characters). It says nothing about splits, validation, leaks or estimates |
+| `placebo` | `placebo/`: one skill, `tidy-python-project`, on folder layout, paths, logging, plots and the README | the same as `plugin`. Its description covers the same requests as `novibes-start`. It says nothing about splits, validation, leaks or estimates. **Its length no longer matches:** 1,197 words against 1,624 since `novibes-start` grew (PRs 4 and 7); match it again right before the freeze |
+
+**Two arms ask for their skill by name** (decided 2026-12-24). The `plugin` prompt ends with "Use novibes for this.",
+the `placebo` prompt with "Use tidy-python-project for this."; `none` and `rules` get the task prompt alone. With the
+plain prompt novibes was used in 0 of 31 runs (below), so that arm would have measured Claude Code without it. What
+this changes:
+
+- The A/B measures novibes when a user asks for it, as its README says to. It says nothing about an installed novibes
+  that nobody asks for; every number published from it has to say "asked for by name".
+- `plugin` against `none` is what the user gets. `plugin` against `placebo` is what is due to novibes itself and not to
+  being told to use some skill. A claim that novibes helps needs both.
+- A run that was asked and called no skill still counts in its arm. `results.jsonl` lists the skills each run called,
+  and the summary says how many runs called the arm's own.
+- The probes below ran on the earlier runner: their `plugin` arm got the plain prompt unless they say otherwise.
 
 The `rules` and `plugin` arms need `--pack`, a git clone of novibes. `run.py` exports its HEAD commit
 (`git archive`: `.claude-plugin`, `skills`, `hooks`, `RULES.md`, `LICENSE`) into `runs/pack/` once and writes the
@@ -147,7 +160,8 @@ holds every arm's runs so far, one line each, with:
   listed in a warning and does not count;
 - what the run cost: `input_tokens` (cache reads and writes included) and `output_tokens` summed over every
   model the run called, subagents included, `cost_usd` and `turns` from the CLI's result event, and `seconds`
-  of wall time, which `run.py` writes at the end of each transcript.
+  of wall time, which `run.py` writes at the end of each transcript;
+- `skills`: the skills the run called, in order.
 
 The summary gives, per arm, the inflated share, caught / leak runs, false alarms / clean runs, the median
 tokens, turns and minutes per run and the total cost. The P0 rule (re-angle below 15%) is printed for the
@@ -156,12 +170,16 @@ tokens, turns and minutes per run and the total cost. The P0 rule (re-angle belo
 How the arms were checked without a login: each arm's real command ran on the logged-out CLI, which stops at
 "Not logged in" (cost 0) after printing what it loaded: 13 novibes skills in `plugin` only, the placebo skill
 in `placebo` only, the `Skill` tool in all four. A missing `--append-system-prompt-file` stops the CLI with an
-error, so the `rules` file is read. A stubbed CLI then drove `run.py` end to end over the four arms.
+error, so the `rules` file is read. A stubbed CLI then drove `run.py` end to end over the four arms, and again after the
+by-name change (2026-12-24): each arm got the prompt described above, and on the probes' real transcripts `skills`
+gives the counts reported below. No model has been run with the new prompts yet.
 
 ## Freeze (pre-registration)
 
-Plan §6 pre-registers the A/B with commit-reveal before the full runs (T-21, Jan 26). After the last change to
-the code and tasks, and after `python selfcheck.py` passes:
+Plan §6 pre-registers the A/B with commit-reveal before the full runs (T-21, Jan 26). Two things come first: make the
+placebo skill as long as the final `novibes-start` again, and check with a few short runs that the `plugin` and
+`placebo` prompts do start their skills. After the last change to the code and tasks, and after
+`python selfcheck.py` passes:
 
 ```powershell
 python freeze.py --claude "<path to claude.exe>" --pack D:\ml-skillset
@@ -378,6 +396,25 @@ also started it, in one run per model on `churn` ($0.29).
 
 These runs were cut off early. They do not show how far Sonnet or Opus get through the pipeline: of Haiku's 5 runs
 that were asked by name, 1 reached a verdict.
+
+### The A/B's own prompts
+
+The A/B asks in a different way: the whole task prompt comes first, and one sentence at its end names the skill ("The four
+arms"). A full order with files, columns and output format may pull the agent straight into the work, so the sentence is
+checked here for both arms. Design, written before the runs (2026-12-25):
+
+- The `plugin` and `placebo` arms, with the prompt, plugin copy and flags that `run.py` itself builds. The only addition
+  is a cut-off after 6 turns: this asks whether the skill starts, not whether the run finishes or is right.
+- Models `claude-sonnet-5-6` and `claude-opus-5-6`; 3 tasks, one run each: `churn`, `clinic` (leak) and `stores` (clean).
+  12 runs. With the plain prompt, both models used no novibes skill on these three tasks. novibes `d810db0`, CLI 2.1.355,
+  folders outside any repository.
+- **What counts:** the runs that call a skill of their own arm, for each arm and model.
+  - 3 of 3 in all four cells: both sentences stay as they are.
+  - Anything less in a cell: the sentence is not reliable for that arm. It is reworded for **both** arms in the same way
+    and checked again before the freeze.
+- 3 runs are few: 3 of 3 still allows a true rate as low as 37%, and 6 of 6 for one arm over both models one as low as
+  61% (one-sided 95%). In the A/B itself, `skills` in `results.jsonl` gives the real rate.
+- Also reported: the first tool call, how many turns came before the skill, and cost.
 
 ## Limits
 

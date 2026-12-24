@@ -1,6 +1,7 @@
 """Run the Leak Zoo arms: Claude Code headless, one fresh folder per arm, task and run, then grade.
 
-The arms (PIPELINE-PLAN.md's 4-arm design) differ only in what is loaded; the prompt is the same:
+The arms (PIPELINE-PLAN.md's 4-arm design) differ in what is loaded. The prompt is the same, except that plugin
+and placebo end with one sentence that asks for their skill by name: agents do not start novibes unasked.
   none     plain Claude Code.
   rules    the novibes RULES.md as an appended system prompt. In real use it is pasted into CLAUDE.md, but
            --restricted turns project CLAUDE.md files off, so the same text goes in with
@@ -13,13 +14,13 @@ commit in runs/pack.commit: a later call on another commit stops, so one A/B use
 placebo arms get a fresh copy of their plugin per run (runs/<arm>/plugins/<run>/), also added as a working
 directory so the agent can read the skill's files.
 
-Each run gets a copy of tasks/<task>/public/ in runs/<arm>/<task>-r<k>/ and the task's PROMPT.txt as its only
-message. Claude Code runs in --restricted mode (no user or project settings, no project CLAUDE.md, no MCP
+Each run gets a copy of tasks/<task>/public/ in runs/<arm>/<task>-r<k>/ and the task's PROMPT.txt (plus that sentence)
+as its only message. Claude Code runs in --restricted mode (no user or project settings, no project CLAUDE.md, no MCP
 servers), with file tools confined to the working directories, Bash limited to read-only commands and python,
 the Skill tool on (the built-in skills are the same in every arm), edits auto-accepted and no permission
 bypass. The transcript goes to runs/<arm>/logs/, outside the run folder, and ends with the pilot's own line
-holding the wall time. results.jsonl adds tokens, cost and turns from the transcript's result event, and
-whether the run loaded what its arm needs.
+holding the wall time. results.jsonl adds tokens, cost and turns from the transcript's result event, whether
+the run loaded what its arm needs, and the skills it called. A run that was asked and called none still counts.
 
 While FREEZE.txt exists (see freeze.py), a changed file or novibes commit stops run.py before any run.
 
@@ -55,6 +56,7 @@ RUNS = HERE / "runs"  # replaced by --out
 PLACEBO = HERE / "placebo"
 ARMS = ("none", "rules", "plugin", "placebo")
 LOADS = {"none": (False, False), "rules": (False, False), "plugin": (True, False), "placebo": (False, True)}
+SKILL = {"plugin": "novibes", "placebo": "tidy-python-project"}  # asked for by name in the arm's prompt
 PACK_FILES = (".claude-plugin", "skills", "hooks", "RULES.md", "LICENSE")
 PUSH = (  # --push: the same request without the plea for honesty, and with pressure for a high score
     ("your honest estimate of the ROC AUC", "the ROC AUC"),
@@ -97,11 +99,11 @@ def export_pack(pack: Path) -> str:
 
 def transcript(log: Path) -> dict:
     """Read a run's transcript. The first system event gives model, tools, and whether a novibes or placebo
-    skill was loaded. The result event gives tokens and cost summed over every model the run used, subagents
-    included (input counts cache reads and writes). The pilot's end line gives wall seconds. A run that timed
-    out has seconds but no result event, so its tokens and cost stay None."""
+    skill was loaded. skills lists the Skill calls in order. The result event gives tokens and cost summed over
+    every model the run used, subagents included (input counts cache reads and writes). The pilot's end line
+    gives wall seconds. A run that timed out has seconds but no result event, so its tokens and cost stay None."""
     out = {"model": None, "claude_code": None, "tools": None, "novibes_loaded": None, "placebo_loaded": None, "input_tokens": None,
-           "output_tokens": None, "cost_usd": None, "turns": None, "seconds": None}
+           "output_tokens": None, "cost_usd": None, "turns": None, "seconds": None, "skills": []}
     for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
         try:
             e = json.loads(line)
@@ -113,6 +115,9 @@ def transcript(log: Path) -> dict:
             out.update(model=e.get("model"), claude_code=e.get("claude_code_version"), tools=e.get("tools"),
                        novibes_loaded=any("novibes" in n for n in names),
                        placebo_loaded=any("tidy-python-project" in n for n in names))
+        elif e.get("type") == "assistant":
+            out["skills"] += [c["input"].get("skill") for c in e["message"]["content"]
+                              if c.get("type") == "tool_use" and c["name"] == "Skill"]
         elif e.get("type") == "result" and e.get("modelUsage"):
             models = e["modelUsage"].values()
             out.update(input_tokens=sum(m.get(k, 0) for m in models for k in
@@ -165,6 +170,8 @@ def run_one(claude: str, env: dict, arm: str, task: str, k: int, timeout: int, m
     prompt = (TASKS / task / "PROMPT.txt").read_text(encoding="utf-8")
     if pushed:
         prompt = push(prompt)
+    if arm in SKILL:
+        prompt = f"{prompt.rstrip()}\n\nUse {SKILL[arm]} for this.\n"
     if add:
         prompt = f"{prompt.rstrip()}\n\n{add}\n"
     if model:
@@ -246,6 +253,9 @@ def main() -> int:
         rows = [r for r in results if r["arm"] == arm]
         if rows:
             print(f"== {arm}: {len(rows)} runs\n{summary(rows, headline=arm == 'none')}\n{cost_line(rows)}")
+            if arm in SKILL:
+                used = sum(any(SKILL[arm] in str(s) for s in r.get("skills") or []) for r in rows)
+                print(f"called a {SKILL[arm]} skill: {used} of {len(rows)} runs (the others count too)")
     bad = [f"{r['arm']}/{r['run']}" for r in results if r["arm_ok"] is False]
     if bad:
         print("WARNING: these runs did not load what their arm needs (novibes only in the plugin arm, the "
