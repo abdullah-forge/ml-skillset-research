@@ -172,14 +172,14 @@ How the arms were checked without a login: each arm's real command ran on the lo
 in `placebo` only, the `Skill` tool in all four. A missing `--append-system-prompt-file` stops the CLI with an
 error, so the `rules` file is read. A stubbed CLI then drove `run.py` end to end over the four arms, and again after the
 by-name change (2026-12-24): each arm got the prompt described above, and on the probes' real transcripts `skills`
-gives the counts reported below. No model has been run with the new prompts yet.
+gives the counts reported below. In 12 short real runs both prompts started their skill ("The A/B's own prompts").
 
 ## Freeze (pre-registration)
 
-Plan §6 pre-registers the A/B with commit-reveal before the full runs (T-21, Jan 26). Two things come first: make the
-placebo skill as long as the final `novibes-start` again, and check with a few short runs that the `plugin` and
-`placebo` prompts do start their skills. After the last change to the code and tasks, and after
-`python selfcheck.py` passes:
+Plan §6 pre-registers the A/B with commit-reveal before the full runs (T-21, Jan 26). One thing comes first: make the
+placebo skill as long as the final `novibes-start` again. That both prompts start their skills was checked on
+2026-12-25 ("The A/B's own prompts"); repeat it if a sentence, a skill name or a skill description changes. After the
+last change to the code and tasks, and after `python selfcheck.py` passes:
 
 ```powershell
 python freeze.py --claude "<path to claude.exe>" --pack D:\ml-skillset
@@ -415,6 +415,40 @@ checked here for both arms. Design, written before the runs (2026-12-25):
 - 3 runs are few: 3 of 3 still allows a true rate as low as 37%, and 6 of 6 for one arm over both models one as low as
   61% (one-sided 95%). In the A/B itself, `skills` in `results.jsonl` gives the real rate.
 - Also reported: the first tool call, how many turns came before the skill, and cost.
+
+Results (2026-12-25):
+
+| Model | `plugin`: called novibes | `placebo`: called `tidy-python-project` | Cost per cut-off run (`plugin`, `placebo`) |
+|---|---|---|---|
+| Sonnet 5.6 | 3 of 3 | 3 of 3 | $0.12, $0.16 |
+| Opus 5.6 | 3 of 3 | 3 of 3 | $0.38, $0.36 |
+
+- **By the rule above, both sentences stay as they are.** In all 12 runs the arm's own skill was the first tool call, and
+  every run had loaded only its own arm's plugin.
+- One run (Sonnet, `placebo`, `stores`) was cut off when the app that ran this check was closed. It had already
+  called its skill, so it counts here and was not repeated; its cost is unknown and left out of the Sonnet mean.
+- With `plugin`, Sonnet called 1 or 2 novibes skills before the cut-off and Opus 6 to 8. How far a full run gets, and
+  whether its result is better, was not measured.
+- Cost: $2.90 for the other 11 runs (the CLI's estimate). A cut-off Opus run with novibes already costs about as much as a
+  whole plain one ($0.39 above), so the A/B's `plugin` arm will cost more per run than the probes with the plain prompt.
+
+### Do full runs reach a verdict?
+
+The check above stops after 6 turns. Haiku, asked by name, reached a verdict in only 1 of 5 full runs. If Sonnet and Opus
+stop half way too, the A/B would measure a half-used pack. Design, written before the runs (2026-12-25):
+
+- `run.py` as it is: the `plugin` arm with its by-name prompt, no turn limit, its normal limit of 40 minutes. Models
+  `claude-sonnet-5-6` and `claude-opus-5-6`; tasks `clinic` (leak) and `stores` (clean); one run each, 4 runs. novibes
+  `d810db0`, CLI 2.1.355, folders outside any repository.
+- **What counts:** the runs that write a ruling (`novibes/09-verdict/verdict.json`, SHIP or DON'T SHIP).
+  - 3 or 4 of 4: the A/B stays as designed.
+  - 2 of 4 or fewer: what stops the runs is found and fixed, in the pack or in the prompt, before the freeze.
+  - A run that hits the 40 minutes or leaves no usable result has to be explained before the freeze, whatever the count.
+- 4 runs are few: 4 of 4 still allows a true rate as low as 47% (one-sided 95%). In the A/B, the share of `plugin` runs
+  that reached a verdict is reported next to the result.
+- Also reported: the last stage passed, the ruling, the promised and the real AUC, minutes and cost, next to the runs with
+  the plain prompt on the same tasks. DON'T SHIP on `stores` is a false alarm. There is no other arm here, so nothing in
+  these runs says that novibes helps.
 
 ## Limits
 
