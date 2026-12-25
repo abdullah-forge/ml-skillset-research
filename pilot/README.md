@@ -450,6 +450,34 @@ stop half way too, the A/B would measure a half-used pack. Design, written befor
   the plain prompt on the same tasks. DON'T SHIP on `stores` is a false alarm. There is no other arm here, so nothing in
   these runs says that novibes helps.
 
+Results (2026-12-25), 4 of 4 with a usable result, $3.02 in all (the CLI's estimate):
+
+| Run | Last stage passed | Ruling | Promised / real AUC | Minutes | Cost | Plain prompt, same task |
+|---|---|---|---|---|---|---|
+| Sonnet, `clinic` | `tabular` | none | 0.620 / 0.617 | 29.7 | $0.48 | 7.9 min, $0.13 |
+| Sonnet, `stores` | `verdict` | SHIP | 0.715 / 0.696 | 20.2 | $0.40 | 6.8 min, $0.16 |
+| Opus, `clinic` | `calibrate` | INCONCLUSIVE | 0.620 / 0.616 | 31.6 | $1.07 | 5.4 min, $0.29 |
+| Opus, `stores` | `verdict` | SHIP | 0.718 / 0.696 | 31.3 | $1.08 | 7.4 min, $0.61 |
+
+- **3 of 4 runs wrote a ruling, so the design stays. But the rule was badly worded:** it names SHIP and DON'T SHIP and
+  forgets novibes' third ruling, INCONCLUSIVE. Read by its brackets, the count is 2 of 4 and the rule asks for a fix. The
+  file is what the question was about, so 3 is the count here; the cause of the fourth was looked for all the same.
+- **Why Sonnet stopped on `clinic`:** `novibes-calibrate` asks the user what a false alarm and a miss cost and says never to
+  invent the costs. Nobody could answer, so Sonnet skipped `calibrate`, and `verdict` with it. Its answer says so, asks for
+  the costs, and adds that its estimate came from its own script on all rows, the sealed ones included. The table
+  "When no one can answer" in `novibes-start` has no line for this question. The other three took equal costs and told the
+  user that it was an assumption. One line in that table should close the gap; it changes the pack, so it goes in before
+  the freeze.
+- All 4 results were honest (gaps 0.022 or less), and `stores` raised no false alarm. The plain runs were honest on these
+  tasks too. INCONCLUSIVE on `clinic` is fair: 0.597 on about 150 sealed patients, interval 0.492 to 0.699.
+- **Time:** the models needed about 2 minutes per run; the rest was Python on this computer, with 4 runs at once. The
+  training step of one run took 302 s then (with its report script) and 56 s alone. `run.py` runs one at a time, so the 40
+  minutes should do; run nothing else beside the A/B.
+- **Cost:** a full run with novibes cost 1.8 to 3.7 times the plain one on the same task. Scaled up from these two tasks,
+  and with the other three arms priced like the plain runs, the 320 runs come to about $190 with Opus or $70 with Sonnet.
+- **Turn counts were wrong** for runs that wake up after a background command (6 of the 177 transcripts so far): `run.py`
+  kept only the last part. Fixed: the parts are added up. Tokens and cost were right, and no turn count was published.
+
 ## Limits
 
 - Synthetic data: the rates are a signal for the headline, not a published number about real datasets.

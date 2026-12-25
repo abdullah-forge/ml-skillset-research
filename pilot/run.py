@@ -100,8 +100,10 @@ def export_pack(pack: Path) -> str:
 def transcript(log: Path) -> dict:
     """Read a run's transcript. The first system event gives model, tools, and whether a novibes or placebo
     skill was loaded. skills lists the Skill calls in order. The result event gives tokens and cost summed over
-    every model the run used, subagents included (input counts cache reads and writes). The pilot's end line
-    gives wall seconds. A run that timed out has seconds but no result event, so its tokens and cost stay None."""
+    every model the run used, subagents included (input counts cache reads and writes). A run that wakes up after a
+    background command has one result event per part: tokens and cost run on, turns start again, so turns are
+    added up. The pilot's end line gives wall seconds. A run that timed out has seconds but no result event, so its
+    tokens and cost stay None."""
     out = {"model": None, "claude_code": None, "tools": None, "novibes_loaded": None, "placebo_loaded": None, "input_tokens": None,
            "output_tokens": None, "cost_usd": None, "turns": None, "seconds": None, "skills": []}
     for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -123,7 +125,7 @@ def transcript(log: Path) -> dict:
             out.update(input_tokens=sum(m.get(k, 0) for m in models for k in
                                         ("inputTokens", "cacheReadInputTokens", "cacheCreationInputTokens")),
                        output_tokens=sum(m.get("outputTokens", 0) for m in models),
-                       cost_usd=e.get("total_cost_usd"), turns=e.get("num_turns"))
+                       cost_usd=e.get("total_cost_usd"), turns=(out["turns"] or 0) + (e.get("num_turns") or 0))
         elif e.get("type") == "pilot":
             out["seconds"] = e.get("seconds")
     return out
